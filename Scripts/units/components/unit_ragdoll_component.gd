@@ -8,10 +8,11 @@ class_name UnitRagdollComponent
 ## - then click Create Physical Skeleton
 ## - it will create a PhysicalBoneSimulator3D, and for every bone a PhysicalBone3D and a CollisionShape3D
 ## - edit them as you like
-## - then call setup() or unflag PhysicalBoneSimulator3D.Active (to disable joint and collision in Play)
+## - set on_ready_disable_ragdoll true or unflag PhysicalBoneSimulator3D.Active (to disable joint and collision in Play)
 ## [/codeblock]
 
 
+@export var on_ready_disable_ragdoll: bool = true
 @export var ragdoll: PhysicalBoneSimulator3D
 
 @export_group("Death animation")
@@ -30,7 +31,8 @@ class_name UnitRagdollComponent
 
 ## On start, disable ragdoll
 func _ready() -> void:
-	stop_ragdoll()
+	if on_ready_disable_ragdoll and ragdoll:
+		stop_ragdoll()
 
 
 ## Start ragdoll pushed along direction (e.g. from attacker to this unit) and after few seconds, destroy this unit
@@ -63,13 +65,6 @@ func start_ragdoll(colliders: Array[CollisionShape3D] = [], animations: Array[An
 	ragdoll.physical_bones_start_simulation()	# start physics simulation
 
 
-## Apply the same impulse (global space) to every physical bone, so the whole body is pushed together
-func apply_impulse(impulse: Vector3) -> void:
-	for bone: Node in ragdoll.get_children():
-		if bone is PhysicalBone3D:
-			bone.apply_central_impulse(impulse)
-
-
 ## Stop ragdoll (disable PhysicalBoneSimulator3D and every joint and collision in it) [br]
 ## and enable every collider and animation passed as parameter (e.g. re-enable player collider and stop its ragdoll)
 func stop_ragdoll(colliders: Array[CollisionShape3D] = [], animations: Array[AnimationTree] = []) -> void:
@@ -82,3 +77,10 @@ func stop_ragdoll(colliders: Array[CollisionShape3D] = [], animations: Array[Ani
 		c.disabled = false
 	for a: AnimationTree in animations:
 		a.active = true
+
+
+## Apply the same impulse (global space) to every physical bone, so the whole body is pushed together
+func apply_impulse(impulse: Vector3) -> void:
+	for bone: Node in ragdoll.get_children():
+		if bone is PhysicalBone3D:
+			bone.apply_central_impulse(impulse)

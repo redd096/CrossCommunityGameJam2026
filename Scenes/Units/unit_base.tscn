@@ -5,6 +5,7 @@
 [ext_resource type="Animation" uid="uid://iwok8pkcwe5v" path="res://Models/Stickman/Anims/Stickman_Idle.res" id="4_7ojgt"]
 [ext_resource type="Animation" uid="uid://dvu5hxthw7lnl" path="res://Models/Stickman/Anims/Stickman_Run.res" id="5_jlmgb"]
 [ext_resource type="Animation" uid="uid://l33q3rthq08r" path="res://Models/Stickman/Anims/Stickman_Sad.res" id="6_wjphc"]
+[ext_resource type="Script" uid="uid://b7pwhrrcag5h6" path="res://Scripts/units/components/unit_ragdoll_component.gd" id="9_7kk1f"]
 [ext_resource type="Script" uid="uid://cu83wsf0ab2if" path="res://Scripts/units/components/unit_movement_component.gd" id="10_yy1rn"]
 [ext_resource type="Script" uid="uid://dhp16hhrbb214" path="res://Scripts/units/components/unit_look_for_targets_component.gd" id="11_07own"]
 [ext_resource type="Script" uid="uid://ba54u3ew8v8fb" path="res://Scripts/units/components/unit_health_component.gd" id="13_wjphc"]
@@ -447,8 +448,9 @@ script = ExtResource("10_yy1rn")
 avoidance_agent = NodePath("../../NavigationAgent3D")
 metadata/_custom_type_script = "uid://cu83wsf0ab2if"
 
-[node name="UnitLookForTargetsComponent" type="Node" parent="Components" unique_id=2117138907 node_paths=PackedStringArray("targets_area", "targets_shape")]
+[node name="UnitLookForTargetsComponent" type="Node" parent="Components" unique_id=2117138907 node_paths=PackedStringArray("owner_unit", "targets_area", "targets_shape")]
 script = ExtResource("11_07own")
+owner_unit = NodePath("../..")
 targets_area = NodePath("../../LookForTargetsArea")
 targets_shape = NodePath("../../LookForTargetsArea/CollisionShape3D")
 metadata/_custom_type_script = "uid://dhp16hhrbb214"
@@ -456,6 +458,13 @@ metadata/_custom_type_script = "uid://dhp16hhrbb214"
 [node name="UnitHealthComponent" type="Node" parent="Components" unique_id=1038389198]
 script = ExtResource("13_wjphc")
 metadata/_custom_type_script = "uid://ba54u3ew8v8fb"
+
+[node name="UnitRagdollComponent" type="Node" parent="Components" unique_id=1357138044 node_paths=PackedStringArray("unit", "unit_colliders", "unit_animations")]
+script = ExtResource("9_7kk1f")
+unit = NodePath("../..")
+unit_colliders = [NodePath("../../CollisionShape3D")]
+unit_animations = [NodePath("../../AnimationTree")]
+metadata/_custom_type_script = "uid://b7pwhrrcag5h6"
 
 [node name="LookForTargetsArea" type="Area3D" parent="." unique_id=1375720882]
 collision_mask = 9
