@@ -36,19 +36,20 @@ func _physics_process_state(delta: float) -> void:
 	_targets_timer += delta
 	if _targets_timer > check_targets_interval:
 		_targets_timer = 0.0
-		if sm.look_for_targets_component.are_there_targets(UnitUtilities.ECharacterFaction.PLAYER):
+		if sm.look_for_targets_component.are_there_targets_on_path(UnitUtilities.ECharacterFaction.PLAYER):
 			sm.set_state(sm.attack_state)
 			return
 
 	# move along path
-	var path: MapPath = sm.current_map_path
-	var move_forward: bool = path.is_forward(sm.current_map_node)
+	var path: MapPath = sm.unit.current_map_path
+	var current_node: MapNode = sm.unit.current_map_node
+	var move_forward: bool = path.is_forward(current_node)
 	var reached_end: bool = sm.movement_component.move(sm.unit, path, move_forward, sm.formation_slot.x)
 
 	# if reached end of our lane, back to idle with new reached node
 	if reached_end:
-		var new_node: MapNode = path.get_target_node(sm.current_map_node)
-		sm.set_new_node_and_path(new_node, null)
+		var new_node: MapNode = path.get_target_node(current_node)
+		sm.unit.set_new_node_and_path(new_node, null)
 		sm.set_state(sm.idle_state)
 		return
 
@@ -63,9 +64,9 @@ func _physics_process_state(delta: float) -> void:
 	# else, if "give up timer" is completed
 	elif _give_up_timer > give_up_time:
 		# if we are stuck behind allies already arrived on our node, there is no space: we are arrived too
-		var target_node: MapNode = path.get_target_node(sm.current_map_node)
+		var target_node: MapNode = path.get_target_node(current_node)
 		if _is_node_crowded(target_node):
-			sm.set_new_node_and_path(target_node, null)
+			sm.unit.set_new_node_and_path(target_node, null)
 			sm.set_state(sm.idle_state)
 		# else, stop and wait before retry (we are still on the path)
 		elif distance < give_up_max_distance:

@@ -18,12 +18,12 @@ func _enter_state() -> void:
 	# reset values
 	_attack_timer = 0.0
 	# find closest target
-	_target = sm.look_for_targets_component.find_target(UnitUtilities.ECharacterFaction.ENEMY)
+	_target = sm.look_for_targets_component.find_target_on_path(UnitUtilities.ECharacterFaction.ENEMY)
 
 
 func _physics_process_state(delta: float) -> void:
 	# target destroyed or out of range: go back
-	if _target == null or not sm.look_for_targets_component.is_in_area(_target):
+	if _target == null or not sm.look_for_targets_component.is_in_area_and_path(_target):
 		_back_to_previous_state()
 		return
 
@@ -36,7 +36,7 @@ func _physics_process_state(delta: float) -> void:
 
 func _back_to_previous_state() -> void:
 	# if we were walking, continue along the path
-	if sm.current_map_path != null:
+	if sm.unit.current_map_path != null:
 		sm.set_state(sm.move_state)
 	# else, back to idle to decide what to do
 	else:

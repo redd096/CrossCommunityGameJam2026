@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://c6jyg34nf4ovy" path="res://Scenes/UI/health_bar/unit_health_bar_enemy.tscn" id="16_f4e1i"]
 
 [node name="EnemyUnit" unique_id=582390668 node_paths=PackedStringArray("state_machine") instance=ExtResource("1_base")]
-faction = 1
 state_machine = NodePath("Components/EnemyStateMachineComponent")
 
 [node name="Simple_Character" parent="Stickman/Skeleton3D" parent_id_path=PackedInt32Array(839607215) index="0" unique_id=1462487203]

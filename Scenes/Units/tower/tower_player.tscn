@@ -39,8 +39,9 @@ metadata/_custom_type_script = "uid://hpg0rvs4eumj"
 script = ExtResource("5_nr6a3")
 metadata/_custom_type_script = "uid://br0nfyqtpjv2s"
 
-[node name="UnitLookForTargetsComponent" type="Node" parent="Components" index="1" unique_id=28584457 node_paths=PackedStringArray("targets_area", "targets_shape")]
+[node name="UnitLookForTargetsComponent" type="Node" parent="Components" index="1" unique_id=28584457 node_paths=PackedStringArray("owner_unit", "targets_area", "targets_shape")]
 script = ExtResource("6_ajfc0")
+owner_unit = NodePath("../..")
 targets_area = NodePath("../../LookForTargetsArea")
 targets_shape = NodePath("../../LookForTargetsArea/CollisionShape3D")
 metadata/_custom_type_script = "uid://dhp16hhrbb214"

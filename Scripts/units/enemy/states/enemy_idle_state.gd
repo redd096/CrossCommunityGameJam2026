@@ -17,7 +17,7 @@ func _enter_state() -> void:
 	sm = state_machine as EnemyStateMachineComponent
 	# stay here, but let the other units pass
 	sm.movement_component.wait(sm.unit)
-	current_node = sm.current_map_node
+	current_node = sm.unit.current_map_node
 
 	# reset values (set completed timer to do immediatly first check)
 	_targets_timer = check_targets_interval
@@ -45,7 +45,7 @@ func _process_state(delta: float) -> void:
 
 func _check_targets() -> bool:
 	# if find targets, attack
-	if sm.look_for_targets_component.are_there_targets(UnitUtilities.ECharacterFaction.PLAYER):
+	if sm.look_for_targets_component.are_there_targets_on_path(UnitUtilities.ECharacterFaction.PLAYER):
 		sm.set_state(sm.attack_state)
 		return true
 	
@@ -62,7 +62,7 @@ func _check_paths() -> void:
 	# if there aren't player's units, find a tower to move to
 	var move_path: MapPath = _get_next_path()
 	if move_path != null:
-		sm.set_new_node_and_path(current_node, move_path)
+		sm.unit.set_new_node_and_path(current_node, move_path)
 		sm.set_state(sm.move_state)
 	
 	# else, just wait to recheck what to do
@@ -103,7 +103,7 @@ func _get_path_to_defend() -> MapPath:
 	for path: MapPath in current_node.paths:
 		var target_node: MapNode = path.get_target_node(current_node)
 		# every unit on the same path but starting from target_node, are moving to this current_node
-		var units_moving_to_current_node: Array = target_node.get_units_on_this_node(path)
+		var units_moving_to_current_node: Array = target_node.get_units_on_this_path(path)
 		# if there is at least one Player unit, defend
 		if units_moving_to_current_node.any(func(unit: OrphanUnit): return unit.faction == UnitUtilities.ECharacterFaction.PLAYER):
 			return path

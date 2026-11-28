@@ -24,9 +24,14 @@ signal on_conquisted_node(new_faction: UnitUtilities.ECharacterFaction)
 var selected_path : MapPath ## path selected by the player, null when there isn't one or this node is no more of the player
 var is_selected_spawner : bool ## is this the spawner selected by the player?
 var current_faction: UnitUtilities.ECharacterFaction
-## key: path that starts from this node; value: Array[OrphanUnit] on this node/path
-## the currentUnit (the tower) is not in this array
-var current_units_on_this_node: Dictionary[MapPath, Array]
+
+## Array of units still on this node. The tower too.
+var _current_units_on_this_node: Array[OrphanUnit]
+
+## key: path that starts from this node; value: Array[OrphanUnit] on that path.
+## Units that are moving on a path, starting from this node. 
+## Units on the same path, but moving in reverse (from the other node to this one), are on the other node's dictionary
+var _current_units_on_path_starting_from_this_node: Dictionary[MapPath, Array]
 
 var _tower_offset : Vector2 ## tower offset from this node (x, z), read from the editor placeholder
 var _tower_rotation : Vector3 ## tower local rotation, read from the editor placeholder
@@ -142,25 +147,41 @@ func _update_arrows() -> void:
 
 #region units on node
 
-func get_units_on_this_node(path: MapPath) -> Array[OrphanUnit]:
-	_init_units_on_this_node_dictionary(path)
-	return current_units_on_this_node[path]
+func get_units_on_this_node() -> Array[OrphanUnit]:
+	return _current_units_on_this_node
 
 
-func add_unit_to_this_node(unit: OrphanUnit, path: MapPath) -> void:
-	_init_units_on_this_node_dictionary(path)
-	current_units_on_this_node[path].append(unit)
+func add_unit_to_this_node(unit: OrphanUnit) -> void:
+	_current_units_on_this_node.append(unit)
 
 
-func remove_unit_from_this_node(unit: OrphanUnit, path: MapPath) -> void:
-	_init_units_on_this_node_dictionary(path)
-	current_units_on_this_node[path].erase(unit)
+func remove_unit_from_this_node(unit: OrphanUnit) -> void:
+	_current_units_on_this_node.erase(unit)
+
+#endregion
 
 
-func _init_units_on_this_node_dictionary(path: MapPath) -> void:
-	if not current_units_on_this_node.has(path):
+#region units on path
+
+func get_units_on_this_path(path: MapPath) -> Array[OrphanUnit]:
+	_init_units_on_this_path_dictionary(path)
+	return _current_units_on_path_starting_from_this_node[path]
+
+
+func add_unit_to_this_path(unit: OrphanUnit, path: MapPath) -> void:
+	_init_units_on_this_path_dictionary(path)
+	_current_units_on_path_starting_from_this_node[path].append(unit)
+
+
+func remove_unit_from_this_path(unit: OrphanUnit, path: MapPath) -> void:
+	_init_units_on_this_path_dictionary(path)
+	_current_units_on_path_starting_from_this_node[path].erase(unit)
+
+
+func _init_units_on_this_path_dictionary(path: MapPath) -> void:
+	if not _current_units_on_path_starting_from_this_node.has(path):
 		# typed var, so the dictionary understand it is a typed Array[OrphanUnit] and not a generic Array
 		var units: Array[OrphanUnit] = []
-		current_units_on_this_node[path] = units
+		_current_units_on_path_starting_from_this_node[path] = units
 
 #endregion

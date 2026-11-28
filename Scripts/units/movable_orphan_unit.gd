@@ -7,24 +7,13 @@ class_name MovableOrphanUnit
 @export var ragdoll: UnitRagdollComponent
 
 
-## Called when an enemy attacks this unit
-func receive_attack(_attacker_faction: UnitUtilities.ECharacterFaction, damage: float, from_position: Vector3) -> void:
-	# already killed by another attack
-	if current_hp <= 0.0:
-		return
+func on_die(_attacker_faction: UnitUtilities.ECharacterFaction, _damage : float, from_position: Vector3) -> void:
+	# super.on_die(_attacker_faction, _damage, from_position)
 
-	current_hp = maxf(current_hp - damage, 0.0)
-
-	# dead
-	if current_hp <= 0.0:
-		is_alive = false
-		# stop the states
-		state_machine.set_state(null)
-		# remove from the node/path list
-		state_machine.set_new_node_and_path(null, null)
-		# destroy with ragdoll animation
-		if ragdoll:
-			var direction: Vector3 = global_position - from_position
-			ragdoll.death_animation(direction)
-		else:
-			queue_free()
+	# destroy with ragdoll animation
+	if ragdoll:
+		var direction: Vector3 = global_position - from_position
+		ragdoll.death_animation(direction)
+	# or just destroy
+	else:
+		queue_free()

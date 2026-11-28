@@ -16,12 +16,12 @@ func _enter_state() -> void:
 	# reset values
 	_attack_timer = 0.0
 	# find closest target
-	_target = sm.look_for_targets_component.find_target(sm.enemy_faction)
+	_target = sm.look_for_targets_component.find_target_on_path(sm.enemy_faction)
 
 
 func _physics_process_state(delta: float) -> void:
 	# target destroyed or out of range: go back
-	if _target == null or not sm.look_for_targets_component.is_in_area(_target):
+	if _target == null or not sm.look_for_targets_component.is_in_area_and_path(_target):
 		_back_to_previous_state()
 		return
 
