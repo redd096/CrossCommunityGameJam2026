@@ -105,7 +105,6 @@ tree_root = SubResource("AnimationNodeStateMachine_8oh7l")
 anim_player = NodePath("../Cop_Base/AnimationPlayer")
 
 [node name="UnitRagdollComponent" parent="Components" parent_id_path=PackedInt32Array(296473590) index="5" unique_id=1357138044 node_paths=PackedStringArray("ragdoll")]
-on_ready_disable_ragdoll = true
 ragdoll = NodePath("../../Cop_Base/Skeleton3D/PhysicalBoneSimulator3D")
 
 [node name="Cop_Base" parent="." index="7" unique_id=1642767834 instance=ExtResource("2_8oh7l")]
