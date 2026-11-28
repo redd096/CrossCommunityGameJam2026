@@ -24,7 +24,7 @@ func _enter_state() -> void:
 
 	# arrived on an empty tower: conquer it immediately
 	if current_node.current_faction == UnitUtilities.ECharacterFaction.NONE:
-		current_node.on_tower_destroyed(sm.unit.faction)
+		current_node.kill_tower(sm.unit.faction)
 
 
 func _process_state(delta: float) -> void:

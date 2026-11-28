@@ -47,12 +47,12 @@ func receive_attack(attacker_faction: UnitUtilities.ECharacterFaction, damage : 
 	if current_hp <= 0.0:
 		is_alive = false
 		# stop the states
-		state_machine.set_state(null)
-		# remove from the node/path list
-		set_new_node_and_path(null, null)
-
+		if (state_machine):
+			state_machine.set_state(null)
 		# on die
 		on_die(attacker_faction, damage, _from_position)
+		# remove from the node/path list
+		set_new_node_and_path(null, null)
 
 
 func on_die(attacker_faction: UnitUtilities.ECharacterFaction, _damage : float, _from_position: Vector3) -> void:

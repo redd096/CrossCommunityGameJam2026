@@ -70,6 +70,12 @@ static func get_placeholder_tower(map_node: Node3D) -> Node3D:
 	return towers[0] if not towers.is_empty() else null
 
 
+## Kill tower and call on_tower_destroyed
+func kill_tower(destroyer_faction: UnitUtilities.ECharacterFaction) -> void:
+	if _current_unit:
+		_current_unit.receive_attack(destroyer_faction, _current_unit.current_hp, Vector3.ZERO)
+
+
 func on_tower_destroyed(destroyer_faction: UnitUtilities.ECharacterFaction) -> void:
 	# change faction and emit signal
 	current_faction = destroyer_faction
