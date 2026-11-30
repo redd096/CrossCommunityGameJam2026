@@ -35,6 +35,7 @@ var _current_units_on_path_starting_from_this_node: Dictionary[MapPath, Array]
 
 var _tower_offset : Vector2 ## tower offset from this node (x, z), read from the editor placeholder
 var _tower_rotation : Vector3 ## tower local rotation, read from the editor placeholder
+var _tower_visible : bool = true ## is tower visible? Read from the editor placeholder
 
 var _current_unit : OrphanUnit ## the tower on this node
 var _arrows : Array[PathPlayerSelector] ## one for every path
@@ -45,6 +46,7 @@ func _ready() -> void:
 	if placeholder:
 		_tower_offset = Vector2(placeholder.position.x, placeholder.position.z)
 		_tower_rotation = placeholder.rotation
+		_tower_visible = placeholder.visible
 	# on instantiate destroy editor tower placeholder
 	var placeholders: Array[Node] = find_children("*", "OrphanUnit")
 	for p: Node in placeholders: p.queue_free()
@@ -104,6 +106,7 @@ func _recreate_tower() -> void:
 	add_child(_current_unit)
 	_current_unit.setup(troop_resource, self, _tower_offset)
 	_current_unit.rotation = _tower_rotation
+	_current_unit.visible = _tower_visible
 
 	# update the flag, because a new faction can change it
 	_update_selected_spawner()

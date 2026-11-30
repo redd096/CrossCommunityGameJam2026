@@ -2,11 +2,13 @@ class_name PlayerUIManager extends Control
 ## Manager used to update the UI of the player
 
 @export var player_manager: PlayerManager
+@export var game_over_manager: GameOverManager
 @export var mana_slider: Slider
 @export var mana_label: Label
 @export var button_prefab: PackedScene ## PlayerUISpawnButton
 @export var buttons_container: Control
 @export var pause_menu : Control
+@export var game_over_menu : Control
 @export_group("Not enough mana feedback")
 @export var error_color: Color = Color(1, 0.3, 0.3) ## color of mana bar and button when mana isn't enough
 @export var shake_strength: float = 8.0 ## max pixels moved in a random direction
@@ -27,6 +29,8 @@ func _ready() -> void:
 	# connect events
 	player_manager.on_update_mana.connect(set_mana)
 	player_manager.on_not_enough_mana.connect(_on_not_enough_mana)
+	game_over_manager.on_win.connect(_on_game_win)
+	game_over_manager.on_lose.connect(_on_game_lose)
 	# set default values
 	set_mana(player_manager.current_mana, player_manager.max_mana)
 	set_spawnable_troops(player_manager.spawnable_troops)
@@ -105,3 +109,15 @@ class NotEnoughManaStruct:
 		start_position = start_pos
 
 #endregion
+
+
+func _on_game_win() -> void:
+	get_tree().paused = true
+	game_over_menu.set_win()
+	game_over_menu.visible = true
+
+
+func _on_game_lose() -> void:
+	get_tree().paused = true
+	game_over_menu.set_lose()
+	game_over_menu.visible = true
