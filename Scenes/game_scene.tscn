@@ -1432,7 +1432,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 15)
 shape = SubResource("BoxShape3D_3bdn3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CameraBounds" unique_id=1660422963]
-transform = Transform3D(6.636034, 0, 0, 0, 1, 0, 0, 0, 6.367506, 0.6590805, -3.8146973e-06, -33.263016)
+transform = Transform3D(6.636034, 0, 0, 0, 1, 0, 0, 0, 6.367506, 0.8265724, 0.053920746, -33.289642)
 material_override = SubResource("StandardMaterial3D_juer4")
 mesh = SubResource("BoxMesh_vjqbb")
 
@@ -2874,7 +2874,7 @@ transform = Transform3D(148.95941, 0, 0, 0, 148.95941, 0, 0, 0, 148.95941, -12.6
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small" unique_id=1846956761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
-material_overlay = SubResource("StandardMaterial3D_331bt")
+material_override = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Rock_Small" unique_id=653703005]
@@ -2885,6 +2885,7 @@ transform = Transform3D(148.95941, 0, 0, 0, 148.95941, 0, 0, 0, 148.95941, -12.6
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small2" unique_id=309050500]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2896,6 +2897,7 @@ transform = Transform3D(87.95357, 0, -120.22094, 0, 148.95941, 0, 120.22094, 0, 
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small8" unique_id=1558127284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2907,6 +2909,7 @@ transform = Transform3D(32.224174, 0, -100.478745, 0, 105.519554, 0, 100.478745,
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small9" unique_id=213046011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2918,6 +2921,7 @@ transform = Transform3D(100.49566, 0, -32.171387, 0, 105.519554, 0, 32.171387, 0
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small15" unique_id=1446155801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2929,6 +2933,7 @@ transform = Transform3D(100.49566, 0, -32.171387, 0, 105.519554, 0, 32.171387, 0
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small16" unique_id=2144229829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2940,6 +2945,7 @@ transform = Transform3D(32.224174, 0, -100.478745, 0, 105.519554, 0, 100.478745,
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small10" unique_id=1230810177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2951,6 +2957,7 @@ transform = Transform3D(91.64702, 0, -52.29914, 0, 105.519554, 0, 52.29914, 0, 9
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small11" unique_id=1368072209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2962,6 +2969,7 @@ transform = Transform3D(35.104424, 0, -99.50907, 0, 105.519554, 0, 99.50907, 0, 
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small12" unique_id=167451652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2973,6 +2981,7 @@ transform = Transform3D(35.104424, 0, -99.50907, 0, 105.519554, 0, 99.50907, 0, 
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small13" unique_id=1892195247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2984,6 +2993,7 @@ transform = Transform3D(35.104424, 0, -99.50907, 0, 105.519554, 0, 99.50907, 0, 
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small14" unique_id=2054041644]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -2995,6 +3005,7 @@ transform = Transform3D(148.95941, 0, 0, 0, 148.95941, 0, 0, 0, 148.95941, -20.6
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small3" unique_id=927915056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -3006,6 +3017,7 @@ transform = Transform3D(148.95941, 0, 0, 0, 148.95941, 0, 0, 0, 148.95941, -30.2
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small4" unique_id=1714723044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -3017,6 +3029,7 @@ transform = Transform3D(288.1022, 0, 0, 0, 288.1022, 0, 0, 0, 288.1022, -30.2478
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small5" unique_id=1671284924]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -3028,6 +3041,7 @@ transform = Transform3D(288.1022, 0, 0, 0, 288.1022, 0, 0, 0, 288.1022, 11.74234
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small6" unique_id=205779044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
@@ -3039,6 +3053,7 @@ transform = Transform3D(266.6836, 0, -109.00797, 0, 288.1022, 0, 109.00797, 0, 2
 
 [node name="Rock_Small_LOW" type="MeshInstance3D" parent="Rock_Small7" unique_id=470674772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013701029, -0.007168561, 0)
+material_override = SubResource("StandardMaterial3D_331bt")
 material_overlay = SubResource("StandardMaterial3D_331bt")
 mesh = SubResource("ArrayMesh_g1xh8")
 
