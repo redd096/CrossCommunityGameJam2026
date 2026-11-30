@@ -8,6 +8,7 @@ class_name PlayerUIManager extends Control
 @export var button_prefab: PackedScene ## PlayerUISpawnButton
 @export var buttons_container: Control
 @export var pause_menu : Control
+@export var game_over_menu : Control
 @export_group("Not enough mana feedback")
 @export var error_color: Color = Color(1, 0.3, 0.3) ## color of mana bar and button when mana isn't enough
 @export var shake_strength: float = 8.0 ## max pixels moved in a random direction
@@ -111,8 +112,12 @@ class NotEnoughManaStruct:
 
 
 func _on_game_win() -> void:
-	print("------------------- WON!")
+	get_tree().paused = true
+	game_over_menu.set_win()
+	game_over_menu.visible = true
 
 
 func _on_game_lose() -> void:
-	print("------------------- LOST!")
+	get_tree().paused = true
+	game_over_menu.set_lose()
+	game_over_menu.visible = true
