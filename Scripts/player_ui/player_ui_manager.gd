@@ -66,39 +66,42 @@ func _on_not_enough_mana(troop: TroopResource) -> void:
 func _play_error_feedback(control: Control) -> void:
 	# if it's already shaking, stop and put it back
 	var prev_struct: NotEnoughManaStruct = _not_enough_mana_feedbacks.get(control)
-	if prev_struct and prev_struct.tween and prev_struct.tween.is_valid():
-		prev_struct.tween.kill()
+	if prev_struct:
+		prev_struct.color_tween.kill()
+		prev_struct.shake_tween.kill()
 		control.position = prev_struct.start_position
-	
-	# create struct with tween and start position (for reset)
-	var tween: Tween = create_tween().set_parallel(true)	# parallel to have both color and shake
+
+	# create struct with tweens and start position (for reset)
+	var color_tween: Tween = create_tween()
+	var shake_tween: Tween = create_tween()
 	var start_pos: Vector2 = control.position
-	_not_enough_mana_feedbacks[control] = NotEnoughManaStruct.new(tween, start_pos)
+	_not_enough_mana_feedbacks[control] = NotEnoughManaStruct.new(color_tween, shake_tween, start_pos)
 
-	# set red, then tween to white
+	# color: set red, then tween to white
 	control.modulate = error_color
-	tween.tween_property(control, "modulate", Color.WHITE, shake_duration)
+	color_tween.tween_property(control, "modulate", Color.WHITE, shake_duration)
 
-	# tween to random directions, then back to origin
+	# shake: tween to random directions, then back to origin
 	var step_duration: float = shake_duration / (shake_steps + 1) # + 1 to go back to origin as last step
-	var strength: float = shake_strength # reduce always the strenght to make it weaker at every step
+	var strength: float = shake_strength # reduce always the strength to make it weaker at every step
 	for i: int in shake_steps:
 		# random position around the origin
 		var offset := Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
-		# set_delay to make the shake like in sequence, but the tween is parallel to have also color in it
-		tween.tween_property(control, "position", start_pos + offset, step_duration).set_delay(step_duration * i)
+		shake_tween.tween_property(control, "position", start_pos + offset, step_duration)
 		# next step is weaker
 		strength -= shake_strength / shake_steps
 	# last step, back to origin
-	tween.tween_property(control, "position", start_pos, step_duration).set_delay(step_duration * shake_steps)
+	shake_tween.tween_property(control, "position", start_pos, step_duration)
 
 
 class NotEnoughManaStruct:
-	var tween: Tween
+	var color_tween: Tween
+	var shake_tween: Tween
 	var start_position: Vector2
 
-	func _init(t: Tween, start_pos: Vector2) -> void:
-		tween = t
+	func _init(color: Tween, shake: Tween, start_pos: Vector2) -> void:
+		color_tween = color
+		shake_tween = shake
 		start_position = start_pos
 
 #endregion
