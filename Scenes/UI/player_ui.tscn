@@ -71,7 +71,7 @@ layout_mode = 2
 offset_transform_visual_only = false
 theme = ExtResource("1_nplvd")
 theme_type_variation = &"SpawnButtonsContainer"
-theme_override_constants/separation = 24
+theme_override_constants/separation = 32
 alignment = 1
 
 [node name="SpawnButton" parent="VBoxContainer/SpawnButtonsContainer" unique_id=1412768287 instance=ExtResource("2_kwigr")]
