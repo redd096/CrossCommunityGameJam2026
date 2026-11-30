@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TroopResource" format=3 uid="uid://cxdi302ysqnix"]
 
-[ext_resource type="Texture2D" uid="uid://c50uq6ktpjm84" path="res://icon.svg" id="1_fqtum"]
+[ext_resource type="Texture2D" uid="uid://mycss3bv12ss" path="res://Textures/manifestante_calciatore.png" id="1_fqtum"]
 [ext_resource type="Script" uid="uid://dq42um1m8nncq" path="res://Scripts/troop_resource.gd" id="2_av0i5"]
 [ext_resource type="PackedScene" uid="uid://cb4snnclsnwuo" path="res://Scenes/Units/player/default_player_unit_Football.tscn" id="3_fqtum"]
 
