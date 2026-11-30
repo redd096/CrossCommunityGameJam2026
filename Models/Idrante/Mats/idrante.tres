@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" uid="uid://dn15s06gvf1i5" path="res://Models/Idrante/Textures/Idrante_low_standardSurface1_BaseColor.1001.png" id="1_tex"]
+
+[resource]
+albedo_texture = ExtResource("1_tex")

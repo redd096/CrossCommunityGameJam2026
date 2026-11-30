@@ -18,12 +18,22 @@ func _enter_state() -> void:
 	# find closest target
 	_target = sm.look_for_targets_component.find_target_on_path(sm.enemy_faction)
 
+func _exit_state() -> void:
+	# stop the water
+	if sm.hydrant:
+		sm.hydrant.set_spraying(false)
+
 
 func _physics_process_state(delta: float) -> void:
 	# target destroyed or out of range: go back
 	if _target == null or not sm.look_for_targets_component.is_in_area_and_path(_target):
 		_back_to_previous_state()
 		return
+
+	# aim at the target, and continue to spray
+	if sm.hydrant:
+		sm.hydrant.aim_at(_target.global_position)
+		sm.hydrant.set_spraying(true)
 
 	# when timer is completed, attack the target
 	_attack_timer += delta

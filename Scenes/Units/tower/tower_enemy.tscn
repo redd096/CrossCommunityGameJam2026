@@ -21,12 +21,13 @@ surface_material_override/2 = ExtResource("3_bbybd")
 
 [node name="Components" type="Node" parent="." index="2" unique_id=1226282336]
 
-[node name="TowerStateMachineComponent" type="Node" parent="Components" index="0" unique_id=212198829 node_paths=PackedStringArray("look_for_targets_component", "health_component", "idle_state", "attack_state", "unit")]
+[node name="TowerStateMachineComponent" type="Node" parent="Components" index="0" unique_id=212198829 node_paths=PackedStringArray("look_for_targets_component", "health_component", "idle_state", "attack_state", "hydrant", "unit")]
 script = ExtResource("3_5et1x")
 look_for_targets_component = NodePath("../UnitLookForTargetsComponent")
 health_component = NodePath("../UnitHealthComponent")
 idle_state = NodePath("TowerIdleState")
 attack_state = NodePath("TowerAttackState")
+hydrant = NodePath("../../Model/Idrante")
 unit = NodePath("../..")
 metadata/_custom_type_script = "uid://dccg6m477ctcn"
 

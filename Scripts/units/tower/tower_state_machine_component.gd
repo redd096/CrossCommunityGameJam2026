@@ -9,6 +9,8 @@ class_name TowerStateMachineComponent
 # states
 @export var idle_state: TowerIdleState
 @export var attack_state: TowerAttackState
+# visuals
+@export var hydrant: Hydrant ## water cannon on the roof
 
 var enemy_faction: UnitUtilities.ECharacterFaction
 
