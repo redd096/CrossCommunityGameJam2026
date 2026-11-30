@@ -28,6 +28,8 @@ sky_material = SubResource("ProceduralSkyMaterial_00c8u")
 background_mode = 2
 sky = SubResource("Sky_1opiu")
 
+[sub_resource type="Environment" id="Environment_vveqx"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xgnhf"]
 animation = &"Idle"
 
@@ -160,6 +162,7 @@ shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1107807298]
 transform = Transform3D(0.99965733, -0.0067750933, -0.025284993, 0, 0.9659258, -0.25881904, 0.02617695, 0.25873035, 0.9655948, -0.03, 0.32, 4.999)
+environment = SubResource("Environment_vveqx")
 fov = 50.0
 
 [node name="Camionetta" parent="." unique_id=1678997907 instance=ExtResource("1_1opiu")]
@@ -171,26 +174,26 @@ transform = Transform3D(0.7608452, 0, 0.24721359, 0, 0.8, 0, -0.24721359, 0, 0.7
 [node name="Cop_Base" parent="." unique_id=1563565318 instance=ExtResource("3_s0fe0")]
 transform = Transform3D(0.40450847, 0, -0.2938926, 0, 0.5, 0, 0.2938926, 0, 0.40450847, 1.127, 0, 2.609)
 
-[node name="Skeleton3D" parent="Cop_Base" index="0" unique_id=62729303]
-bones/0/position = Vector3(1.9359514e-16, 0.486498, -0.06558755)
+[node name="Skeleton3D" parent="Cop_Base" index="0" unique_id=2028645085]
+bones/0/position = Vector3(1.9359514e-16, 0.4650614, -0.06558755)
 bones/1/position = Vector3(0.15714522, 1.0830412e-17, 0.011379071)
 bones/2/position = Vector3(0.18055668, 8.9742405e-18, -0.0043432643)
 bones/3/position = Vector3(0.17988777, 1.1014949e-17, -0.03573036)
 bones/4/position = Vector3(0.15871607, 9.718556e-18, -0.010248055)
-bones/4/rotation = Quaternion(-0.01159337, 0.0014361092, 0.0025547156, 0.9999286)
+bones/4/rotation = Quaternion(-0.107716024, 0.01096324, 0.02227724, 0.9938716)
 bones/5/position = Vector3(0.58613265, 3.589027e-17, 0.104530156)
-bones/6/rotation = Quaternion(0.079588234, 0.5397956, 0.7649558, 0.3422413)
-bones/7/rotation = Quaternion(0.9544752, 0.29630476, 0.033382643, 0.0081342785)
+bones/6/rotation = Quaternion(0.10319133, 0.5164632, 0.79389894, 0.30387768)
+bones/7/rotation = Quaternion(0.9804365, 0.19543816, 0.022222074, 0.0073813787)
 bones/8/position = Vector3(0.22205698, -1.8214596e-16, 8.3266727e-16)
 bones/8/rotation = Quaternion(0.9965584, 8.324288e-18, -0.08289356, 6.1860206e-17)
 bones/9/position = Vector3(0.086982064, 1.3010426e-16, 4.1633363e-16)
 bones/9/rotation = Quaternion(0.9687577, 2.4781324e-17, -0.2480091, 5.8019335e-17)
 bones/10/position = Vector3(0.0686427, 7.8062556e-17, 1.2490009e-15)
 bones/10/rotation = Quaternion(0, -2.7755576e-17, -1.2325952e-32, 1)
-bones/11/rotation = Quaternion(0.19891441, 0.49139178, 0.58072317, 0.6178412)
+bones/11/rotation = Quaternion(0.19443622, 0.51713127, 0.5443929, 0.6311943)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/position = Vector3(-0.08596217, -3.6429193e-16, -0.21189013)
-bones/12/rotation = Quaternion(0.9301056, -0.05900431, 0.016883748, -0.3621283)
+bones/12/rotation = Quaternion(0.9540618, -0.024194978, 0.022380633, -0.2977918)
 bones/12/scale = Vector3(1, 1.0000002, 1.0000001)
 bones/13/position = Vector3(-0.10857543, -5.2041704e-16, 0.19370282)
 bones/13/rotation = Quaternion(0.9965584, -2.5520282e-17, -0.08289355, -6.272218e-17)
@@ -198,42 +201,42 @@ bones/14/position = Vector3(-0.064933285, -5.2041704e-17, -0.05787336)
 bones/14/rotation = Quaternion(0.9687577, -1.2470202e-16, -0.24800909, -8.735616e-17)
 bones/15/position = Vector3(0.010912169, 1.0408341e-16, 0.06777095)
 bones/15/rotation = Quaternion(1.2325952e-32, 2.7755576e-17, -3.081488e-33, 1)
-bones/16/rotation = Quaternion(0.15331812, -1.01921734e-16, 0.9881769, 3.526051e-16)
-bones/17/rotation = Quaternion(0, 0.38017163, 0, 0.924916)
-bones/18/rotation = Quaternion(1.29554235e-17, -0.23385635, 5.0455106e-17, 0.97227114)
+bones/16/rotation = Quaternion(0.2053788, -1.2954664e-16, 0.97868264, 3.2790864e-16)
+bones/17/rotation = Quaternion(0, 0.5061668, 0, 0.8624357)
+bones/18/rotation = Quaternion(1.9299816e-17, -0.31823686, 4.3854367e-17, 0.9480112)
 bones/20/position = Vector3(0.14195988, -3.9031278e-17, 0)
 bones/20/rotation = Quaternion(6.1148276e-33, 1.155558e-33, 0, 1)
-bones/21/rotation = Quaternion(0.15331823, 7.643794e-09, 0.98817694, 1.1671516e-09)
+bones/21/rotation = Quaternion(0.20537916, -3.9143845e-18, 0.9786826, 3.0320548e-16)
 bones/22/position = Vector3(0.216636, 2.6020852e-17, 0)
-bones/22/rotation = Quaternion(4.8188436e-18, 0.38017207, 1.512601e-17, 0.92491585)
+bones/22/rotation = Quaternion(-2.5205917e-17, 0.50616765, 2.3564347e-17, 0.8624351)
 bones/23/position = Vector3(0.14450459, 2.6020852e-17, 0)
-bones/23/rotation = Quaternion(-5.55773e-11, -0.2338704, -4.1569548e-10, 0.97226787)
+bones/23/rotation = Quaternion(3.9133806e-17, -0.31825083, 1.3510713e-23, 0.94800663)
 bones/25/position = Vector3(0.14195985, -1.5042927e-07, 2.6020852e-17)
 bones/25/rotation = Quaternion(6.1148276e-33, 1.155558e-33, 0, 1)
 
-[node name="nurbsCircle3" parent="Cop_Base" index="2" unique_id=1847570164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.6648305, -0.18136446)
+[node name="nurbsCircle3" parent="Cop_Base" index="2" unique_id=1962760609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.63025796, -0.18136446)
 
-[node name="nurbsCircle4" parent="Cop_Base" index="3" unique_id=1038601658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.6797774, -0.1663605)
+[node name="nurbsCircle4" parent="Cop_Base" index="3" unique_id=2106057725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.6452048, -0.1663605)
 
-[node name="ikHandle1" parent="Cop_Base" index="10" unique_id=340583540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.66483104, -0.18136446)
+[node name="ikHandle1" parent="Cop_Base" index="10" unique_id=1643942907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.63025844, -0.18136446)
 
-[node name="ikHandle2" parent="Cop_Base" index="11" unique_id=1661882893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.67977744, -0.16636051)
+[node name="ikHandle2" parent="Cop_Base" index="11" unique_id=87377997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.64520484, -0.16636051)
 
-[node name="ikHandle3" parent="Cop_Base" index="12" unique_id=768397394]
+[node name="ikHandle3" parent="Cop_Base" index="12" unique_id=1985059747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2059965, 0.11801939, -0.12773442)
 
-[node name="ikHandle4" parent="Cop_Base" index="13" unique_id=979916742]
+[node name="ikHandle4" parent="Cop_Base" index="13" unique_id=1639078537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20599645, 0.11801942, -0.12773435)
 
-[node name="nurbsCircle7" parent="Cop_Base" index="14" unique_id=1938189934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9359514e-16, 0.48649794, -0.06558755)
+[node name="nurbsCircle7" parent="Cop_Base" index="14" unique_id=1565833849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9359514e-16, 0.4650614, -0.06558755)
 
-[node name="nurbsCircle2" parent="Cop_Base/nurbsCircle7" index="0" unique_id=658110706]
-transform = Transform3D(0.999718, -0.005075763, -0.0231924, 0.005142363, 0.9999824, 0.0028127758, 0.023177736, -0.0029312468, 0.99972653, 1.8406042e-16, 0.6763058, -0.03894261)
+[node name="nurbsCircle2" parent="Cop_Base/nurbsCircle7" index="0" unique_id=1502020283]
+transform = Transform3D(0.97580194, -0.04191958, -0.21460015, 0.046643265, 0.9987667, 0.016992869, 0.2136233, -0.02659133, 0.9765536, 1.8406042e-16, 0.6763058, -0.03894261)
 
 [node name="AnimationTree" type="AnimationTree" parent="Cop_Base" unique_id=1131997372]
 tree_root = SubResource("AnimationNodeAnimation_xgnhf")
@@ -242,27 +245,27 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="Cop_Base2" parent="." unique_id=1191031410 instance=ExtResource("3_s0fe0")]
 transform = Transform3D(0.3002101, 0, -0.39984226, 0, 0.5, 0, 0.39984226, 0, 0.3002101, 1.797, 0, 2.329)
 
-[node name="Skeleton3D" parent="Cop_Base2" index="0" unique_id=62729303]
-bones/0/position = Vector3(2.2630196e-10, 0.51239866, -0.06558755)
-bones/0/rotation = Quaternion(-0.05140502, -0.05140502, 0.7052358, 0.7052358)
+[node name="Skeleton3D" parent="Cop_Base2" index="0" unique_id=2028645085]
+bones/0/position = Vector3(1.5112428e-12, 0.4893769, -0.06558755)
+bones/0/rotation = Quaternion(-0.00033965893, -0.00033965893, 0.7071067, 0.7071067)
 bones/1/position = Vector3(0.15714522, 1.0830412e-17, 0.011379071)
 bones/2/position = Vector3(0.18055668, 8.9742405e-18, -0.0043432643)
 bones/3/position = Vector3(0.17988777, 1.1014949e-17, -0.03573036)
 bones/4/position = Vector3(0.15871607, 9.718556e-18, -0.010248055)
-bones/4/rotation = Quaternion(-0.103377774, 0.07115234, -0.017388662, 0.9919416)
+bones/4/rotation = Quaternion(-0.031341627, 0.029649151, -0.00968689, 0.99902195)
 bones/5/position = Vector3(0.58613265, 3.589027e-17, 0.104530156)
-bones/6/rotation = Quaternion(0.16144589, 0.477627, 0.7995694, 0.32633814)
-bones/7/rotation = Quaternion(0.9589086, 0.28180766, 0.031765413, 0.008351356)
+bones/6/rotation = Quaternion(0.08610187, 0.53881776, 0.7696449, 0.33152467)
+bones/7/rotation = Quaternion(0.9615022, 0.27293974, 0.030776067, 0.008389047)
 bones/8/position = Vector3(0.22205698, -1.8214596e-16, 8.3266727e-16)
 bones/8/rotation = Quaternion(0.9965584, 8.324288e-18, -0.08289356, 6.1860206e-17)
 bones/9/position = Vector3(0.086982064, 1.3010426e-16, 4.1633363e-16)
 bones/9/rotation = Quaternion(0.9687577, 2.4781324e-17, -0.2480091, 5.8019335e-17)
 bones/10/position = Vector3(0.0686427, 7.8062556e-17, 1.2490009e-15)
 bones/10/rotation = Quaternion(0, -2.7755576e-17, -1.2325952e-32, 1)
-bones/11/rotation = Quaternion(0.25926283, 0.34939003, 0.6765406, 0.59414)
+bones/11/rotation = Quaternion(0.20479609, 0.49562424, 0.57326967, 0.6194975)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/position = Vector3(-0.08596217, -3.6429193e-16, -0.21189013)
-bones/12/rotation = Quaternion(0.878543, -0.11601396, 0.01862717, -0.46298602)
+bones/12/rotation = Quaternion(0.9366594, -0.050226662, 0.017491398, -0.3461799)
 bones/12/scale = Vector3(1, 1.0000002, 1.0000001)
 bones/13/position = Vector3(-0.10857543, -5.2041704e-16, 0.19370282)
 bones/13/rotation = Quaternion(0.9965584, -2.5520282e-17, -0.08289355, -6.272218e-17)
@@ -270,41 +273,42 @@ bones/14/position = Vector3(-0.064933285, -5.2041704e-17, -0.05787336)
 bones/14/rotation = Quaternion(0.9687577, -1.2470202e-16, -0.24800909, -8.735616e-17)
 bones/15/position = Vector3(0.010912169, 1.0408341e-16, 0.06777095)
 bones/15/rotation = Quaternion(1.2325952e-32, 2.7755576e-17, -3.081488e-33, 1)
-bones/16/rotation = Quaternion(0.04142936, -0.067456774, 0.99678636, 0.01226096)
-bones/18/rotation = Quaternion(-0.0051863184, 0.040418457, 0.015240795, 0.99905324)
+bones/16/rotation = Quaternion(0.1465609, -0.00045428838, 0.98920155, 2.2517239e-05)
+bones/17/rotation = Quaternion(0, 0.36271548, 0, 0.9318999)
+bones/18/rotation = Quaternion(-5.293376e-05, -0.22220469, 7.8939425e-05, 0.9750001)
 bones/20/position = Vector3(0.14195988, -3.9031278e-17, 0)
 bones/20/rotation = Quaternion(6.1148276e-33, 1.155558e-33, 0, 1)
-bones/21/rotation = Quaternion(-0.041302945, -0.0684559, 0.9967185, 0.012649627)
+bones/21/rotation = Quaternion(0.14598404, -0.00045439872, 0.9892869, 2.255264e-05)
 bones/22/position = Vector3(0.216636, 2.6020852e-17, 0)
-bones/22/rotation = Quaternion(1.0206881e-16, 4.035207e-07, 1.699688e-16, 1)
+bones/22/rotation = Quaternion(5.4162405e-18, 0.36272207, 1.9638686e-17, 0.93189746)
 bones/23/position = Vector3(0.14450459, 2.6020852e-17, 0)
-bones/23/rotation = Quaternion(-0.004184337, -0.04211337, 0.009612813, 0.9990578)
+bones/23/rotation = Quaternion(-5.2684838e-05, -0.22279376, 7.831744e-05, 0.9748657)
 bones/25/position = Vector3(0.14195985, -1.5042927e-07, 2.6020852e-17)
 bones/25/rotation = Quaternion(6.1148276e-33, 1.155558e-33, 0, 1)
 
-[node name="nurbsCircle3" parent="Cop_Base2" index="2" unique_id=1847570164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.7073883, -0.18136446)
+[node name="nurbsCircle3" parent="Cop_Base2" index="2" unique_id=1962760609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.6637956, -0.18136446)
 
-[node name="nurbsCircle4" parent="Cop_Base2" index="3" unique_id=1038601658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.7223352, -0.1663605)
+[node name="nurbsCircle4" parent="Cop_Base2" index="3" unique_id=2106057725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.67874247, -0.1663605)
 
-[node name="ikHandle1" parent="Cop_Base2" index="10" unique_id=340583540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.7073888, -0.18136446)
+[node name="ikHandle1" parent="Cop_Base2" index="10" unique_id=1643942907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.66379607, -0.18136446)
 
-[node name="ikHandle2" parent="Cop_Base2" index="11" unique_id=1661882893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.7223352, -0.16636051)
+[node name="ikHandle2" parent="Cop_Base2" index="11" unique_id=87377997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.67874247, -0.16636051)
 
-[node name="ikHandle3" parent="Cop_Base2" index="12" unique_id=768397394]
+[node name="ikHandle3" parent="Cop_Base2" index="12" unique_id=1985059747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2059965, 0.11801939, -0.12773442)
 
-[node name="ikHandle4" parent="Cop_Base2" index="13" unique_id=979916742]
+[node name="ikHandle4" parent="Cop_Base2" index="13" unique_id=1639078537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20599645, 0.11801942, -0.12773435)
 
-[node name="nurbsCircle7" parent="Cop_Base2" index="14" unique_id=1938189934]
-transform = Transform3D(0.98942983, 0, -0.1450106, 0, 1, 0, 0.1450106, 0, 0.98942983, 1.9359514e-16, 0.51239866, -0.06558755)
+[node name="nurbsCircle7" parent="Cop_Base2" index="14" unique_id=1565833849]
+transform = Transform3D(0.9999992, 0, -0.00096070004, 0, 1, 0, 0.00096070004, 0, 0.9999992, 1.9359514e-16, 0.4893769, -0.06558755)
 
-[node name="nurbsCircle2" parent="Cop_Base2/nurbsCircle7" index="0" unique_id=658110706]
-transform = Transform3D(0.9780209, 0.049208246, -0.20261487, -0.019785967, 0.98926973, 0.14475305, 0.20756383, -0.13756266, 0.9685004, 1.8406042e-16, 0.6763058, -0.03894261)
+[node name="nurbsCircle2" parent="Cop_Base2/nurbsCircle7" index="0" unique_id=1502020283]
+transform = Transform3D(0.9978473, 0.021213332, -0.062047496, -0.01749632, 0.99805397, 0.05984749, 0.06319633, -0.05863309, 0.9962768, 1.8406042e-16, 0.6763058, -0.03894261)
 
 [node name="AnimationTree" type="AnimationTree" parent="Cop_Base2" unique_id=151461140]
 tree_root = SubResource("AnimationNodeAnimation_tckcw")
@@ -319,52 +323,52 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.549, 0.15, 2.088)
 [node name="Rebel_Basic_Anim" parent="." unique_id=989733775 instance=ExtResource("8_jjc8c")]
 transform = Transform3D(0.17101008, 0, 0.4698463, 0, 0.5, 0, -0.4698463, 0, 0.17101008, -1.423, 0, 2.965)
 
-[node name="Skeleton3D" parent="Rebel_Basic_Anim" index="1" unique_id=1178072433]
-bones/0/position = Vector3(5.5763574e-11, 0.47921437, -0.10157765)
-bones/0/rotation = Quaternion(-7.275958e-12, 0.021650178, 1.72804e-11, 0.9997657)
-bones/4/rotation = Quaternion(0.11719138, -0.05675331, 0.04338281, 0.99053687)
-bones/7/rotation = Quaternion(0.14333898, 0.6674472, 0.70066774, 0.20744412)
-bones/8/rotation = Quaternion(-0.058539443, 0.11259216, 0.23036464, 0.96479446)
-bones/9/rotation = Quaternion(0.26183802, -0.12011413, -0.022075102, 0.9573538)
-bones/14/rotation = Quaternion(0.23127, 0.5567585, 0.33476317, 0.72420156)
-bones/15/rotation = Quaternion(0.24778706, 0.028024921, 0.1618117, 0.95479494)
-bones/16/rotation = Quaternion(0.091385596, -0.22540548, 0.2558025, 0.93563145)
-bones/21/rotation = Quaternion(-0.20455498, -0.23303881, -0.6783905, 0.66606045)
-bones/22/rotation = Quaternion(0, 0.85203165, 0, 0.5234903)
-bones/23/rotation = Quaternion(0.2530808, 0.0019067662, 0.9674432, 0.00038178847)
-bones/26/rotation = Quaternion(-0.1770857, -0.20643821, -0.68483984, 0.67603135)
-bones/27/rotation = Quaternion(0, 0.63261396, 0, 0.77446735)
-bones/28/rotation = Quaternion(0.5113648, 0.00075533986, 0.85936344, 4.6769506e-05)
+[node name="Skeleton3D" parent="Rebel_Basic_Anim" index="1" unique_id=826450062]
+bones/0/position = Vector3(7.023475e-11, 0.48033032, -0.10157765)
+bones/0/rotation = Quaternion(1.6370905e-11, 0.027273068, 1.0004442e-10, 0.99962807)
+bones/4/rotation = Quaternion(0.09954047, -0.05513122, 0.042309884, 0.9926038)
+bones/7/rotation = Quaternion(0.14397807, 0.67291117, 0.69630444, 0.2040125)
+bones/8/rotation = Quaternion(-0.057550598, 0.11204488, 0.22648457, 0.9658358)
+bones/9/rotation = Quaternion(0.25380197, -0.11814284, -0.020606205, 0.9597928)
+bones/14/rotation = Quaternion(0.22551623, 0.55897653, 0.33058363, 0.7262246)
+bones/15/rotation = Quaternion(0.24302204, 0.027417835, 0.16449624, 0.95557815)
+bones/16/rotation = Quaternion(0.09849892, -0.22552703, 0.25892994, 0.9340187)
+bones/21/rotation = Quaternion(-0.22192341, -0.2573145, -0.6733486, 0.6566133)
+bones/22/rotation = Quaternion(0, 0.84900695, 0, 0.52838176)
+bones/23/rotation = Quaternion(0.24807847, 0.0025250048, 0.96873665, 0.00030515855)
+bones/26/rotation = Quaternion(-0.1590928, -0.19639441, -0.68937975, 0.6788773)
+bones/27/rotation = Quaternion(0, 0.62880737, 0, 0.77756125)
+bones/28/rotation = Quaternion(0.4978471, 0.00082700275, 0.8672644, 5.951098e-05)
 
-[node name="nurbsCircle2" parent="Rebel_Basic_Anim" index="3" unique_id=1570381665]
-transform = Transform3D(0.99906236, 0, 0.04329021, 0, 0.99999994, 0, -0.043290205, 0, 0.9990624, 8.326673e-17, 0.47921437, -0.10157765)
+[node name="nurbsCircle2" parent="Rebel_Basic_Anim" index="3" unique_id=1400672424]
+transform = Transform3D(0.9985122, 0, 0.054525826, 0, 0.99999994, 0, -0.054525822, 0, 0.99851227, 8.326673e-17, 0.48033032, -0.10157765)
 
-[node name="nurbsCircle3" parent="Rebel_Basic_Anim/nurbsCircle2" index="0" unique_id=284943777]
-transform = Transform3D(0.9687682, -0.07264253, 0.23708898, 0.099246524, 0.9897939, -0.1022643, -0.22724052, 0.12260065, 0.96609044, 5.9535707e-16, 0.6452807, 3.1016856e-16)
+[node name="nurbsCircle3" parent="Rebel_Basic_Anim/nurbsCircle2" index="0" unique_id=1311445159]
+transform = Transform3D(0.97660303, -0.073018305, 0.2022737, 0.09496946, 0.9903407, -0.1010238, -0.1929433, 0.11786998, 0.97410446, 5.9535707e-16, 0.6452807, 3.1016856e-16)
 
-[node name="nurbsCircle4" parent="Rebel_Basic_Anim/nurbsCircle2" index="1" unique_id=2147200043]
-transform = Transform3D(0.68965316, -0.72394323, 0.016876817, 0.6718264, 0.6483547, 0.35816973, -0.27023673, -0.23567462, 0.933504, -0.4618013, 0.13883828, -0.041299924)
+[node name="nurbsCircle4" parent="Rebel_Basic_Anim/nurbsCircle2" index="1" unique_id=713027417]
+transform = Transform3D(0.68965316, -0.72394323, 0.016876817, 0.6718264, 0.6483547, 0.35816973, -0.27023673, -0.23567462, 0.933504, -0.4618013, 0.13821706, -0.041299924)
 
-[node name="nurbsCircle5" parent="Rebel_Basic_Anim/nurbsCircle2" index="2" unique_id=1320394353]
-transform = Transform3D(0.642164, 0.7664934, -0.010623691, -0.7557834, 0.6353861, 0.1583523, 0.12812617, -0.093658976, 0.98732525, 0.43695566, 0.12410634, -0.021179805)
+[node name="nurbsCircle5" parent="Rebel_Basic_Anim/nurbsCircle2" index="2" unique_id=1825921953]
+transform = Transform3D(0.642164, 0.7664934, -0.010623691, -0.7557833, 0.6353861, 0.1583523, 0.12812616, -0.093658976, 0.9873252, 0.43695566, 0.12348512, -0.021179805)
 
-[node name="nurbsCircle6" parent="Rebel_Basic_Anim" index="4" unique_id=1411842106]
-transform = Transform3D(1, 0, 0, 0, 0.9995975, -0.02836906, 0, 0.02836906, 0.9995975, -0.15959355, 0.08102139, -0.09172792)
+[node name="nurbsCircle6" parent="Rebel_Basic_Anim" index="4" unique_id=364933870]
+transform = Transform3D(1, 0, 0, 0, 0.9984388, 0.055855785, 0, -0.055855785, 0.9984388, -0.15959355, 0.08053209, -0.07830032)
 
-[node name="nurbsCircle7" parent="Rebel_Basic_Anim" index="5" unique_id=1561432233]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.15959372, -0.00027964942, -0.08696739)
+[node name="nurbsCircle7" parent="Rebel_Basic_Anim" index="5" unique_id=2057102801]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.15959372, -0.00027964942, -0.098674245)
 
-[node name="ikHandle1" parent="Rebel_Basic_Anim" index="10" unique_id=313454972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4631474, 0.61805284, -0.12284693)
+[node name="ikHandle1" parent="Rebel_Basic_Anim" index="10" unique_id=2003383371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46334645, 0.6185475, -0.11763535)
 
-[node name="ikHandle2" parent="Rebel_Basic_Anim" index="11" unique_id=644285783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4333094, 0.5994962, -0.13936634)
+[node name="ikHandle2" parent="Rebel_Basic_Anim" index="11" unique_id=994356805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4328208, 0.5999909, -0.14426297)
 
-[node name="ikHandle3" parent="Rebel_Basic_Anim" index="12" unique_id=439988547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15959355, 0.21645558, -0.09172885)
+[node name="ikHandle3" parent="Rebel_Basic_Anim" index="12" unique_id=782902563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15959355, 0.21596628, -0.07830125)
 
-[node name="ikHandle4" parent="Rebel_Basic_Anim" index="13" unique_id=404427921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15959372, 0.13515452, -0.08696781)
+[node name="ikHandle4" parent="Rebel_Basic_Anim" index="13" unique_id=301037512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15959372, 0.13515452, -0.09867467)
 
 [node name="AnimationTree" type="AnimationTree" parent="Rebel_Basic_Anim" unique_id=687876491]
 tree_root = SubResource("AnimationNodeAnimation_jq0hu")
@@ -373,52 +377,52 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="Rebel_Capy_Anim" parent="." unique_id=1999851036 instance=ExtResource("9_3ilco")]
 transform = Transform3D(0.15284768, 0, 0.47606468, 0, 0.5, 0, -0.47606468, 0, 0.15284768, -1.774, 0, 2.071)
 
-[node name="Skeleton3D" parent="Rebel_Capy_Anim" index="1" unique_id=107976919]
-bones/0/position = Vector3(5.5763574e-11, 0.47921437, -0.10157765)
-bones/0/rotation = Quaternion(0, 0.02165018, 0, 0.99976563)
-bones/4/rotation = Quaternion(0.11719138, -0.05675331, 0.04338281, 0.99053687)
-bones/7/rotation = Quaternion(0.14333901, 0.6674472, 0.70066774, 0.20744412)
-bones/8/rotation = Quaternion(-0.058539443, 0.11259216, 0.23036464, 0.96479446)
-bones/9/rotation = Quaternion(0.26183802, -0.12011413, -0.022075102, 0.9573538)
-bones/14/rotation = Quaternion(0.23127005, 0.5567586, 0.33476317, 0.7242015)
-bones/15/rotation = Quaternion(0.24778706, 0.028024921, 0.1618117, 0.95479494)
-bones/16/rotation = Quaternion(0.091385596, -0.22540548, 0.2558025, 0.93563145)
-bones/21/rotation = Quaternion(-0.20455498, -0.23303881, -0.6783905, 0.66606045)
-bones/22/rotation = Quaternion(0, 0.85203165, 0, 0.5234903)
-bones/23/rotation = Quaternion(0.2530808, 0.0019067662, 0.9674432, 0.00038178847)
-bones/26/rotation = Quaternion(-0.1770857, -0.20643821, -0.68483984, 0.67603135)
-bones/27/rotation = Quaternion(0, 0.63261396, 0, 0.77446735)
-bones/28/rotation = Quaternion(0.5113648, 0.00075533986, 0.85936344, 4.6769506e-05)
+[node name="Skeleton3D" parent="Rebel_Capy_Anim" index="1" unique_id=342707014]
+bones/0/position = Vector3(7.023475e-11, 0.48033032, -0.10157765)
+bones/0/rotation = Quaternion(0, 0.027273068, 0, 0.99962807)
+bones/4/rotation = Quaternion(0.09954047, -0.05513122, 0.042309884, 0.9926038)
+bones/7/rotation = Quaternion(0.14397809, 0.6729111, 0.69630444, 0.20401248)
+bones/8/rotation = Quaternion(-0.057550598, 0.11204488, 0.22648457, 0.9658358)
+bones/9/rotation = Quaternion(0.25380197, -0.11814284, -0.020606205, 0.9597928)
+bones/14/rotation = Quaternion(0.22551624, 0.55897653, 0.33058363, 0.72622466)
+bones/15/rotation = Quaternion(0.24302204, 0.027417835, 0.16449624, 0.95557815)
+bones/16/rotation = Quaternion(0.09849892, -0.22552703, 0.25892994, 0.9340187)
+bones/21/rotation = Quaternion(-0.22192341, -0.2573145, -0.6733486, 0.6566133)
+bones/22/rotation = Quaternion(0, 0.84900695, 0, 0.52838176)
+bones/23/rotation = Quaternion(0.24807847, 0.0025250048, 0.96873665, 0.00030515855)
+bones/26/rotation = Quaternion(-0.1590928, -0.19639441, -0.68937975, 0.6788773)
+bones/27/rotation = Quaternion(0, 0.62880737, 0, 0.77756125)
+bones/28/rotation = Quaternion(0.4978471, 0.00082700275, 0.8672644, 5.951098e-05)
 
-[node name="nurbsCircle2" parent="Rebel_Capy_Anim" index="3" unique_id=45979790]
-transform = Transform3D(0.9990624, 0, 0.04329021, 0, 1, 0, -0.04329021, 0, 0.9990624, 8.326673e-17, 0.47921437, -0.10157765)
+[node name="nurbsCircle2" parent="Rebel_Capy_Anim" index="3" unique_id=1241031812]
+transform = Transform3D(0.99851227, 0, 0.054525826, 0, 1, 0, -0.054525826, 0, 0.99851227, 8.326673e-17, 0.48033032, -0.10157765)
 
-[node name="nurbsCircle3" parent="Rebel_Capy_Anim/nurbsCircle2" index="0" unique_id=2016146884]
-transform = Transform3D(0.9687682, -0.072642535, 0.23708898, 0.099246524, 0.98979396, -0.1022643, -0.22724052, 0.12260066, 0.96609044, 5.9535707e-16, 0.6452807, 3.1016856e-16)
+[node name="nurbsCircle3" parent="Rebel_Capy_Anim/nurbsCircle2" index="0" unique_id=975543123]
+transform = Transform3D(0.97660303, -0.073018305, 0.2022737, 0.09496946, 0.99034077, -0.1010238, -0.1929433, 0.11786999, 0.97410446, 5.9535707e-16, 0.6452807, 3.1016856e-16)
 
-[node name="nurbsCircle4" parent="Rebel_Capy_Anim/nurbsCircle2" index="1" unique_id=875008982]
-transform = Transform3D(0.68965316, -0.72394323, 0.016876815, 0.6718264, 0.6483547, 0.3581697, -0.27023673, -0.23567462, 0.9335039, -0.4618013, 0.13883828, -0.041299924)
+[node name="nurbsCircle4" parent="Rebel_Capy_Anim/nurbsCircle2" index="1" unique_id=492640548]
+transform = Transform3D(0.68965316, -0.72394323, 0.016876815, 0.6718264, 0.6483547, 0.3581697, -0.27023673, -0.23567462, 0.9335039, -0.4618013, 0.13821706, -0.041299924)
 
-[node name="nurbsCircle5" parent="Rebel_Capy_Anim/nurbsCircle2" index="2" unique_id=1789972523]
-transform = Transform3D(0.6421641, 0.7664934, -0.010623692, -0.75578344, 0.6353861, 0.15835232, 0.12812619, -0.093658976, 0.9873253, 0.43695566, 0.12410634, -0.021179805)
+[node name="nurbsCircle5" parent="Rebel_Capy_Anim/nurbsCircle2" index="2" unique_id=1493484425]
+transform = Transform3D(0.64216405, 0.7664934, -0.010623691, -0.75578344, 0.6353861, 0.1583523, 0.12812617, -0.093658976, 0.98732525, 0.43695566, 0.12348512, -0.021179805)
 
-[node name="nurbsCircle6" parent="Rebel_Capy_Anim" index="4" unique_id=1996173594]
-transform = Transform3D(1, 0, 0, 0, 0.9995975, -0.02836906, 0, 0.02836906, 0.9995975, -0.15959355, 0.08102139, -0.09172792)
+[node name="nurbsCircle6" parent="Rebel_Capy_Anim" index="4" unique_id=1144766079]
+transform = Transform3D(1, 0, 0, 0, 0.9984388, 0.055855785, 0, -0.055855785, 0.9984388, -0.15959355, 0.08053209, -0.07830032)
 
-[node name="nurbsCircle7" parent="Rebel_Capy_Anim" index="5" unique_id=315125664]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.15959372, -0.00027964942, -0.08696739)
+[node name="nurbsCircle7" parent="Rebel_Capy_Anim" index="5" unique_id=345353882]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.15959372, -0.00027964942, -0.098674245)
 
-[node name="ikHandle1" parent="Rebel_Capy_Anim" index="10" unique_id=1272374510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4631474, 0.61805284, -0.12284693)
+[node name="ikHandle1" parent="Rebel_Capy_Anim" index="10" unique_id=1896821196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46334645, 0.6185475, -0.11763535)
 
-[node name="ikHandle2" parent="Rebel_Capy_Anim" index="11" unique_id=1578787545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4333094, 0.5994962, -0.13936634)
+[node name="ikHandle2" parent="Rebel_Capy_Anim" index="11" unique_id=1048063503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4328208, 0.5999909, -0.14426297)
 
-[node name="ikHandle3" parent="Rebel_Capy_Anim" index="12" unique_id=1414785035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15959355, 0.21645558, -0.09172885)
+[node name="ikHandle3" parent="Rebel_Capy_Anim" index="12" unique_id=1580177846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15959355, 0.21596628, -0.07830125)
 
-[node name="ikHandle4" parent="Rebel_Capy_Anim" index="13" unique_id=990607520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15959372, 0.13515452, -0.08696781)
+[node name="ikHandle4" parent="Rebel_Capy_Anim" index="13" unique_id=1121809169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15959372, 0.13515452, -0.09867467)
 
 [node name="AnimationTree" type="AnimationTree" parent="Rebel_Capy_Anim" unique_id=921360398]
 tree_root = SubResource("AnimationNodeAnimation_6ooll")
@@ -427,44 +431,44 @@ anim_player = NodePath("../AnimationPlayer")
 [node name="Rebel_Soccer_Anim" parent="." unique_id=1388897133 instance=ExtResource("9_tjpht")]
 transform = Transform3D(0.42356095, 0, 0.2656993, 0, 0.5, 0, -0.2656993, 0, 0.42356095, -0.71, 0, 1.015)
 
-[node name="Skeleton3D" parent="Rebel_Soccer_Anim" index="1" unique_id=111297051]
-bones/0/position = Vector3(8.326673e-17, 0.5585852, -0.10157765)
-bones/4/rotation = Quaternion(0.00074034464, 0.00021423628, -8.372769e-05, 0.9999997)
-bones/7/rotation = Quaternion(0.14905295, 0.6722249, 0.7000042, 0.18944938)
-bones/8/rotation = Quaternion(-0.049346954, 0.10707458, 0.19321118, 0.974048)
-bones/9/rotation = Quaternion(0.24593131, -0.113146655, -0.0018929851, 0.9626589)
-bones/14/rotation = Quaternion(0.29108626, 0.56510496, 0.3355402, 0.6952252)
-bones/15/rotation = Quaternion(0.19760397, 0.020235643, 0.18988547, 0.9615023)
-bones/16/rotation = Quaternion(0.0731976, -0.240999, 0.1912912, 0.94866717)
-bones/21/rotation = Quaternion(-0.002535966, -0.0025359679, -0.70710224, 0.70710224)
-bones/22/rotation = Quaternion(0, 0.009041735, 0, 0.9999592)
-bones/23/rotation = Quaternion(0.8083572, -3.550409e-17, 0.5886923, 4.9885976e-17)
-bones/26/rotation = Quaternion(-0.0025359045, -0.0025359036, -0.70710224, 0.70710224)
-bones/27/rotation = Quaternion(0, 0.009039315, 0, 0.9999592)
-bones/28/rotation = Quaternion(0.8083572, -4.3201824e-09, 0.58869225, 6.070187e-09)
+[node name="Skeleton3D" parent="Rebel_Soccer_Anim" index="1" unique_id=128036880]
+bones/0/position = Vector3(8.326673e-17, 0.5413113, -0.10157765)
+bones/4/rotation = Quaternion(-0.24770807, 0.026227273, 0.018532477, 0.96830237)
+bones/7/rotation = Quaternion(0.1340639, 0.67126447, 0.68876463, 0.23881839)
+bones/8/rotation = Quaternion(-0.077866584, 0.12150636, 0.30193913, 0.9423406)
+bones/9/rotation = Quaternion(0.2776871, -0.12841818, -0.06382878, 0.9499077)
+bones/14/rotation = Quaternion(0.2671163, 0.524364, 0.3836706, 0.7116798)
+bones/15/rotation = Quaternion(0.33103138, 0.034545455, 0.11431102, 0.936033)
+bones/16/rotation = Quaternion(0.014772618, -0.21474189, 0.25178298, 0.94354284)
+bones/21/rotation = Quaternion(-0.08303538, -0.08303538, -0.7022145, 0.7022145)
+bones/22/rotation = Quaternion(0, 0.29485556, 0, 0.95554185)
+bones/23/rotation = Quaternion(0.6926875, -2.6212778e-17, 0.72123796, 5.533572e-17)
+bones/26/rotation = Quaternion(-0.08303663, -0.08303663, -0.7022143, 0.7022143)
+bones/27/rotation = Quaternion(0, 0.29485878, 0, 0.9555409)
+bones/28/rotation = Quaternion(0.69268477, -3.1895786e-09, 0.7212405, 6.7333303e-09)
 
-[node name="nurbsCircle2" parent="Rebel_Soccer_Anim" index="3" unique_id=1066417796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.326673e-17, 0.5585852, -0.10157765)
+[node name="nurbsCircle2" parent="Rebel_Soccer_Anim" index="3" unique_id=1336511214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.326673e-17, 0.5413114, -0.10157765)
 
-[node name="nurbsCircle3" parent="Rebel_Soccer_Anim/nurbsCircle2" index="0" unique_id=1865389602]
-transform = Transform3D(0.99999887, 0.00016713807, 0.0014807245, -0.0001677725, 0.9999998, 0.00042834843, -0.001480653, -0.0004285964, 0.99999875, 5.9535707e-16, 0.6452807, 3.1016856e-16)
+[node name="nurbsCircle3" parent="Rebel_Soccer_Anim/nurbsCircle2" index="0" unique_id=813963605]
+transform = Transform3D(0.8765945, -0.022896668, -0.4806846, 0.04888349, 0.9979372, 0.041610565, 0.4787404, -0.059973136, 0.87590563, 5.9535707e-16, 0.6452807, 3.1016856e-16)
 
-[node name="nurbsCircle4" parent="Rebel_Soccer_Anim/nurbsCircle2" index="1" unique_id=70393528]
-transform = Transform3D(0.68965316, -0.72394323, 0.016876815, 0.6718264, 0.6483547, 0.3581697, -0.27023673, -0.23567462, 0.9335039, -0.4618013, 0.1332437, -0.041299924)
+[node name="nurbsCircle4" parent="Rebel_Soccer_Anim/nurbsCircle2" index="1" unique_id=657114553]
+transform = Transform3D(0.68965316, -0.72394323, 0.016876815, 0.6718264, 0.6483547, 0.3581697, -0.27023673, -0.23567462, 0.9335039, -0.4618013, 0.15143333, -0.041299924)
 
-[node name="nurbsCircle5" parent="Rebel_Soccer_Anim/nurbsCircle2" index="2" unique_id=907052518]
-transform = Transform3D(0.6421641, 0.7664934, -0.010623692, -0.75578344, 0.6353861, 0.15835232, 0.12812619, -0.093658976, 0.9873253, 0.43695566, 0.11851173, -0.021179805)
+[node name="nurbsCircle5" parent="Rebel_Soccer_Anim/nurbsCircle2" index="2" unique_id=1905974446]
+transform = Transform3D(0.64216405, 0.7664934, -0.010623691, -0.75578344, 0.6353861, 0.1583523, 0.12812617, -0.093658976, 0.98732525, 0.43695566, 0.13670138, -0.021179805)
 
-[node name="ikHandle1" parent="Rebel_Soccer_Anim" index="10" unique_id=1247507922]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46180105, 0.691829, -0.14287758)
+[node name="ikHandle1" parent="Rebel_Soccer_Anim" index="10" unique_id=1803812790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46180105, 0.6930604, -0.14287758)
 
-[node name="ikHandle2" parent="Rebel_Soccer_Anim" index="11" unique_id=780103063]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.434644, 0.67327243, -0.120471)
+[node name="ikHandle2" parent="Rebel_Soccer_Anim" index="11" unique_id=1412687933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.434644, 0.67450374, -0.120471)
 
-[node name="ikHandle3" parent="Rebel_Soccer_Anim" index="12" unique_id=646266437]
+[node name="ikHandle3" parent="Rebel_Soccer_Anim" index="12" unique_id=776972738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15959355, 0.13515459, -0.08921015)
 
-[node name="ikHandle4" parent="Rebel_Soccer_Anim" index="13" unique_id=2079496366]
+[node name="ikHandle4" parent="Rebel_Soccer_Anim" index="13" unique_id=1317372875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15959372, 0.13515452, -0.08920962)
 
 [node name="AnimationTree" type="AnimationTree" parent="Rebel_Soccer_Anim" unique_id=747391495]
