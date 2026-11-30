@@ -9,6 +9,5 @@ troop_prefab = ExtResource("2_oo81c")
 faction = 1
 health = 200.0
 attack_damage = 30.0
-attack_delay = 0.3
 troop_name = &"Riot"
 metadata/_custom_type_script = "uid://dq42um1m8nncq"

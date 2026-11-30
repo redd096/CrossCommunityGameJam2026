@@ -13,7 +13,7 @@ class_name TroopResource extends Resource
 @export_range(0.0, 20.0, 0.1, "or_greater", "suffix:m/s") var move_speed: float = 5.0
 @export_range(0.5, 20.0, 0.1, "or_greater", "suffix:m") var attack_range: float = 2.0 ## radius of the attack area (its center is 1m in front of the unit)
 @export var attack_damage: float = 20.0 ## damage of every attack
-@export_range(0.15, 10.0, 0.05, "or_greater", "suffix:s") var attack_delay: float = 0.2 ## seconds between attacks (minimum 0.15, because units look for targets every 0.1 seconds)
+@export_range(0.15, 10.0, 0.05, "or_greater", "suffix:s") var attack_delay: float = 1.0 ## seconds between attacks (minimum 0.15, because units look for targets every 0.1 seconds)
 
 @export_group("Player UI")
 @export var troop_name: StringName
