@@ -138,6 +138,7 @@ size_flags_vertical = 0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=687207681]
 stream = ExtResource("4_ee57e")
+volume_db = -6.0
 autoplay = true
 parameters/looping = true
 script = ExtResource("5_e6g5g")
