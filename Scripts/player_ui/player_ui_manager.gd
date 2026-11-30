@@ -7,6 +7,14 @@ class_name PlayerUIManager extends Control
 @export var button_prefab: PackedScene ## PlayerUISpawnButton
 @export var buttons_container: Control
 @export var pause_menu : Control
+@export_group("Not enough mana feedback")
+@export var error_color: Color = Color(1, 0.3, 0.3) ## color of mana bar and button when mana isn't enough
+@export var shake_strength: float = 8.0 ## max pixels moved in a random direction
+@export var shake_duration: float = 0.3 ## duration in seconds of the feedback
+@export var shake_steps: int = 6 ## how many random steps during the shake
+
+# tween runnings for feedbacks
+var _not_enough_mana_feedbacks: Dictionary[Control, NotEnoughManaStruct]
 
 
 func _input(event: InputEvent) -> void :
@@ -18,6 +26,7 @@ func _input(event: InputEvent) -> void :
 func _ready() -> void:
 	# connect events
 	player_manager.on_update_mana.connect(set_mana)
+	player_manager.on_not_enough_mana.connect(_on_not_enough_mana)
 	# set default values
 	set_mana(player_manager.current_mana, player_manager.max_mana)
 	set_spawnable_troops(player_manager.spawnable_troops)
@@ -41,3 +50,55 @@ func set_spawnable_troops(spawnable_troops: Array[TroopResource]) -> void:
 		var new_button: PlayerUISpawnButton = button_prefab.instantiate() as PlayerUISpawnButton
 		new_button.setup(troop, player_manager.try_spawn_troop)
 		buttons_container.add_child(new_button)
+
+
+#region not enough mana feedback
+
+func _on_not_enough_mana(troop: TroopResource) -> void:
+	# shake the mana bar and the button of the clicked troop
+	_play_error_feedback(mana_slider)
+	for button: Node in buttons_container.get_children():
+		if button is PlayerUISpawnButton and button.troop == troop:
+			_play_error_feedback(button)
+
+
+## Flash red and shake it
+func _play_error_feedback(control: Control) -> void:
+	# if it's already shaking, stop and put it back
+	var prev_struct: NotEnoughManaStruct = _not_enough_mana_feedbacks.get(control)
+	if prev_struct and prev_struct.tween and prev_struct.tween.is_valid():
+		prev_struct.tween.kill()
+		control.position = prev_struct.start_position
+	
+	# create struct with tween and start position (for reset)
+	var tween: Tween = create_tween().set_parallel(true)	# parallel to have both color and shake
+	var start_pos: Vector2 = control.position
+	_not_enough_mana_feedbacks[control] = NotEnoughManaStruct.new(tween, start_pos)
+
+	# set red, then tween to white
+	control.modulate = error_color
+	tween.tween_property(control, "modulate", Color.WHITE, shake_duration)
+
+	# tween to random directions, then back to origin
+	var step_duration: float = shake_duration / (shake_steps + 1) # + 1 to go back to origin as last step
+	var strength: float = shake_strength # reduce always the strenght to make it weaker at every step
+	for i: int in shake_steps:
+		# random position around the origin
+		var offset := Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+		# set_delay to make the shake like in sequence, but the tween is parallel to have also color in it
+		tween.tween_property(control, "position", start_pos + offset, step_duration).set_delay(step_duration * i)
+		# next step is weaker
+		strength -= shake_strength / shake_steps
+	# last step, back to origin
+	tween.tween_property(control, "position", start_pos, step_duration).set_delay(step_duration * shake_steps)
+
+
+class NotEnoughManaStruct:
+	var tween: Tween
+	var start_position: Vector2
+
+	func _init(t: Tween, start_pos: Vector2) -> void:
+		tween = t
+		start_position = start_pos
+
+#endregion

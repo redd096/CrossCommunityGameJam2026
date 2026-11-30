@@ -3,7 +3,7 @@ class_name PlayerUISpawnButton extends Button
 
 @export var button: Button
 
-var _troop: TroopResource
+var troop: TroopResource ## troop spawned by this button
 var _on_click_callback: Callable
 
 
@@ -13,8 +13,8 @@ func _ready() -> void:
 
 
 ## Save values and update ui
-func setup(troop: TroopResource, on_click_callback: Callable) -> void:
-	_troop = troop
+func setup(new_troop: TroopResource, on_click_callback: Callable) -> void:
+	troop = new_troop
 	_on_click_callback = on_click_callback
 
 	button.text = str(troop.troop_name, "\n", troop.cost, "p")
@@ -24,5 +24,5 @@ func setup(troop: TroopResource, on_click_callback: Callable) -> void:
 func _on_click() -> void:
 	# when button is clicked, call callback
 	if _on_click_callback:
-		_on_click_callback.call(_troop)
+		_on_click_callback.call(troop)
 	
