@@ -5,7 +5,8 @@ extends Node
 
 
 func _on_start() -> void:
-	get_tree().change_scene_to_file("res://Scenes/game_scene.tscn")
+	# show instructions first, that scene then loads the game
+	get_tree().change_scene_to_file("res://Scenes/instructions_scene.tscn")
 
 
 func _on_quit() -> void:
