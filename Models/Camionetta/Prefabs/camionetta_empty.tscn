@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://becpt8b7mt6s0"]
+
+[ext_resource type="PackedScene" uid="uid://cypgxugurx08s" path="res://Models/Camionetta/Prefabs/camionetta_prefab.tscn" id="1_wpj76"]
+
+[node name="Camionetta" unique_id=1678997907 instance=ExtResource("1_wpj76")]
