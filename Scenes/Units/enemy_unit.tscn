@@ -41,8 +41,9 @@ metadata/_custom_type_script = "uid://ccf0udawk2ncb"
 script = ExtResource("9_sefyy")
 metadata/_custom_type_script = "uid://drtpye6leah47"
 
-[node name="EnemyAttackState" type="Node" parent="Components/EnemyStateMachineComponent" index="3" unique_id=2123977232]
+[node name="EnemyAttackState" type="Node" parent="Components/EnemyStateMachineComponent" index="3" unique_id=2123977232 node_paths=PackedStringArray("animation_tree")]
 script = ExtResource("11_2etww")
+animation_tree = NodePath("../../../AnimationTree")
 metadata/_custom_type_script = "uid://ca31r057haeem"
 
 [node name="EnemyRetryState" type="Node" parent="Components/EnemyStateMachineComponent" index="4" unique_id=1281451492]

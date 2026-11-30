@@ -35,8 +35,9 @@ metadata/_custom_type_script = "uid://dg6gagsenq73h"
 script = ExtResource("9_x8m7x")
 metadata/_custom_type_script = "uid://dny1axiipwdkv"
 
-[node name="PlayerAttackState" type="Node" parent="Components/PlayerStateMachineComponent" index="2" unique_id=297227829]
+[node name="PlayerAttackState" type="Node" parent="Components/PlayerStateMachineComponent" index="2" unique_id=297227829 node_paths=PackedStringArray("animation_tree")]
 script = ExtResource("10_cyy0d")
+animation_tree = NodePath("../../../AnimationTree")
 metadata/_custom_type_script = "uid://f34yfutr4twr"
 
 [node name="PlayerRetryState" type="Node" parent="Components/PlayerStateMachineComponent" index="3" unique_id=435264789]

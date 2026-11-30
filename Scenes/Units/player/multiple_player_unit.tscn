@@ -7,30 +7,6 @@
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_856kn"]
 animation = &"Attack"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dxlrk"]
-animation = &"Kick"
-use_custom_timeline = true
-timeline_length = 0.6
-stretch_time_scale = false
-start_offset = 0.0
-loop_mode = 1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ps7em"]
-advance_mode = 2
-advance_expression = "animation_index == 0"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e0eof"]
-advance_mode = 2
-advance_expression = "animation_index == 1"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_fe4wn"]
-states/Attack/node = SubResource("AnimationNodeAnimation_856kn")
-states/Attack/position = Vector2(374, 87)
-states/Kick/node = SubResource("AnimationNodeAnimation_dxlrk")
-states/Kick/position = Vector2(356, 156)
-states/Start/position = Vector2(206, 100)
-transitions = ["Start", "Attack", SubResource("AnimationNodeStateMachineTransition_ps7em"), "Start", "Kick", SubResource("AnimationNodeStateMachineTransition_e0eof")]
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5fvbd"]
 animation = &"Idle"
 
@@ -59,15 +35,15 @@ advance_expression = "velocity.length() > 0.1"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_uulem"]
 resource_local_to_scene = true
-states/Attack_StateMachine/node = SubResource("AnimationNodeStateMachine_fe4wn")
-states/Attack_StateMachine/position = Vector2(622, 100)
+states/Attack/node = SubResource("AnimationNodeAnimation_856kn")
+states/Attack/position = Vector2(622, 100)
 states/End/position = Vector2(764, 100)
 states/Idle/node = SubResource("AnimationNodeAnimation_5fvbd")
 states/Idle/position = Vector2(426, 100)
 states/Run/node = SubResource("AnimationNodeAnimation_t1m14")
 states/Run/position = Vector2(426, 205)
 states/Start/position = Vector2(247, 100)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_2q40h"), "Idle", "Attack_StateMachine", SubResource("AnimationNodeStateMachineTransition_5thh5"), "Attack_StateMachine", "Idle", SubResource("AnimationNodeStateMachineTransition_tvhas"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_mqtrg"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_b1dxr")]
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_2q40h"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_5thh5"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_tvhas"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_mqtrg"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_b1dxr")]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wj8ma"]
 radius = 0.2

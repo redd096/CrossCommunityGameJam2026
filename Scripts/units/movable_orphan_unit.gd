@@ -9,7 +9,7 @@ class_name MovableOrphanUnit
 var animation_index: int
 
 func _ready() -> void:
-	# random index used by the AnimationTree to pick between animation variants (e.g. Idle/Idle_2, Attack/Kick)
+	# random index used by the AnimationTree to pick between animation variants (e.g. Idle/Idle_2)
 	animation_index = randi_range(0, 1)
 
 

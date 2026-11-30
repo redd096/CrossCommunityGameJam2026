@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Models/Rebel/Meshes/SoccerBall_low.fbx" id="1_p0sb2"]
+[ext_resource type="Texture2D" path="res://Models/Rebel/Textures/Rebel_Asset_BaseColor.1001.png" id="2_ma74x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7o1h"]
+albedo_texture = ExtResource("2_ma74x")
+
+[node name="SoccerBall" type="Node3D" unique_id=527751365]
+
+[node name="SoccerBall_low" parent="." unique_id=1812843838 instance=ExtResource("1_p0sb2")]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="SoccerBall_low" parent="SoccerBall_low" index="0" unique_id=811389448]
+material_override = SubResource("StandardMaterial3D_e7o1h")
+
+[editable path="SoccerBall_low"]
