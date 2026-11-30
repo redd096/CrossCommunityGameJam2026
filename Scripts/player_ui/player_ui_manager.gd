@@ -29,7 +29,7 @@ func _ready() -> void:
 	player_manager.on_update_mana.connect(set_mana)
 	player_manager.on_not_enough_mana.connect(_on_not_enough_mana)
 	game_over_manager.on_win.connect(_on_game_win)
-	game_over_manager.on_win.connect(_on_game_lose)
+	game_over_manager.on_lose.connect(_on_game_lose)
 	# set default values
 	set_mana(player_manager.current_mana, player_manager.max_mana)
 	set_spawnable_troops(player_manager.spawnable_troops)
