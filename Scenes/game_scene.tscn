@@ -28,7 +28,7 @@
 [ext_resource type="Resource" uid="uid://cs856hay7ciut" path="res://ScriptableObjects/default_empty_tower.tres" id="24_pbc1q"]
 [ext_resource type="Resource" uid="uid://birpwq10fxbj7" path="res://ScriptableObjects/PlayerUnits/default_player_tower.tres" id="25_t53j4"]
 [ext_resource type="Resource" uid="uid://dr50kgp4wxqdj" path="res://ScriptableObjects/EnemyUnits/default_enemy_tower.tres" id="26_uaga3"]
-[ext_resource type="PackedScene" uid="uid://btusrjq64rhx4" path="res://Scenes/path_arrow.tscn" id="27_lafet"]
+[ext_resource type="PackedScene" uid="uid://btusrjq64rhx4" path="res://Scenes/Map/path_arrow.tscn" id="27_lafet"]
 [ext_resource type="PackedScene" uid="uid://2yjli6a80y51" path="res://Scenes/Units/tower/tower_empty.tscn" id="28_juer4"]
 [ext_resource type="PackedScene" uid="uid://cg8jndreupnpt" path="res://Models/Flag/flag_prefab.tscn" id="29_udify"]
 [ext_resource type="Texture2D" uid="uid://5syry6yb02dd" path="res://Models/Tree/Tree_standardSurface1_BaseColor_sRGB.1001.png" id="30_uaga3"]
@@ -2394,7 +2394,7 @@ material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1370060231]
-transform = Transform3D(0.30396652, 0, -2.9057837, 0, 2.9216392, 0, 2.9057837, 0, 0.30396652, -15.771902, 0.2788651, 4.3291435)
+transform = Transform3D(-0.4443234, 0, -2.8876553, 0, 2.9216392, 0, 2.8876553, 0, -0.4443234, -15.771902, 0.11215711, 4.3291435)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
@@ -2449,7 +2449,7 @@ material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D25" type="MeshInstance3D" parent="." unique_id=1392965643]
-transform = Transform3D(-0.24023145, 0, 5.5818014, 0, 2.8423977, 0, -4.5674376, 0, -0.29358363, -8.974284, 0.04374218, 12.008092)
+transform = Transform3D(-0.24023145, 0, 5.5818014, 0, 2.8423977, 0, -4.5674376, 0, -0.29358363, -8.974284, 0.04374218, 12.700269)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
@@ -2549,7 +2549,7 @@ material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1932283884]
-transform = Transform3D(-2.7167044, 0, -1.0749389, 0, 2.9216392, 0, 1.0749389, 0, -2.7167044, -12.19146, 0.04374218, 4.3291435)
+transform = Transform3D(-1.9731286, 0, 0.2214472, 0, 2.9216392, 0, -0.17831475, 0, -2.4504073, -12.19146, 0.043740273, 4.156782)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
@@ -2604,17 +2604,17 @@ material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D47" type="MeshInstance3D" parent="." unique_id=172024905]
-transform = Transform3D(0.38266492, 0, -2.067567, 0, 4.1485376, 0, 1.8194993, 0, 0.4348369, 2.5013871, 0.21762371, 4.888347)
+transform = Transform3D(0.38266492, 0, -2.067567, 0, 4.1485376, 0, 1.8194993, 0, 0.4348369, 2.5013871, 0.0067107677, 4.888347)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D48" type="MeshInstance3D" parent="." unique_id=1742966164]
-transform = Transform3D(0.38266492, 0, -2.067567, 0, 4.1485376, 0, 1.8194993, 0, 0.4348369, 4.9927487, 0.46602535, 4.191085)
+transform = Transform3D(0.38266492, 0, -2.067567, 0, 4.1485376, 0, 1.8194993, 0, 0.4348369, 4.9927487, 0.0038795471, 4.191085)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D49" type="MeshInstance3D" parent="." unique_id=1970521916]
-transform = Transform3D(0.23617575, 0, 2.0956838, 0, 4.148537, 0, -1.8442425, 0, 0.26837564, 5.802552, 0.46602535, 6.139818)
+transform = Transform3D(0.23617575, 0, 2.0956838, 0, 4.148537, 0, -1.8442425, 0, 0.26837564, 5.802552, 0.017512083, 6.139818)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
@@ -2624,7 +2624,7 @@ material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
 [node name="MeshInstance3D50" type="MeshInstance3D" parent="." unique_id=1723858999]
-transform = Transform3D(0.23617575, 0, 2.0956838, 0, 4.148537, 0, -1.8442425, 0, 0.26837564, 8.114813, 0.46602535, 5.391046)
+transform = Transform3D(0.23617575, 0, 2.0956838, 0, 4.148537, 0, -1.8442425, 0, 0.26837564, 8.114813, 0.02949357, 5.391046)
 material_override = SubResource("StandardMaterial3D_obvom")
 mesh = SubResource("PlaneMesh_cnnyn")
 
