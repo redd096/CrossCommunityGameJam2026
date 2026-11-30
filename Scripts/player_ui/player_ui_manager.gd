@@ -17,7 +17,7 @@ class_name PlayerUIManager extends Control
 var _not_enough_mana_feedbacks: Dictionary[Control, NotEnoughManaStruct]
 
 
-func _input(event: InputEvent) -> void :
+func _input(_event: InputEvent) -> void :
 	if (Input.is_action_just_pressed("pause")):
 		get_tree().paused = true
 		pause_menu.visible = true

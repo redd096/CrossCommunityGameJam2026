@@ -6,6 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://0ggmkcpndj8x" path="res://Themes/ui_label_settings.tres" id="4_8n2hl"]
 [ext_resource type="PackedScene" uid="uid://b2lnp1sidr1t3" path="res://Scenes/UI/pause_menu_ui.tscn" id="5_c4arg"]
 [ext_resource type="AudioStream" uid="uid://dusrngnbj63vm" path="res://Music/march-of-the-dogs-richard-bodgers.mp3" id="6_deklj"]
+[ext_resource type="Script" uid="uid://byxr0o64ht2l1" path="res://Scripts/singleton_music.gd" id="7_nwg7q"]
 
 [node name="PlayerUI" type="Control" unique_id=257075779 node_paths=PackedStringArray("mana_slider", "mana_label", "buttons_container", "pause_menu")]
 layout_mode = 3
@@ -91,7 +92,9 @@ layout_mode = 2
 visible = false
 layout_mode = 1
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1560691405]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=551717942]
 stream = ExtResource("6_deklj")
 autoplay = true
 parameters/looping = false
+script = ExtResource("7_nwg7q")
+metadata/_custom_type_script = "uid://byxr0o64ht2l1"
