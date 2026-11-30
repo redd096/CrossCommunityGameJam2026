@@ -17,6 +17,8 @@ signal on_update_mana(from: int, to: int)
 signal on_select_spawner(previous_spawner: MapNode, new_spawner: MapNode)
 ## Emitted once per spawned unit
 signal on_spawn_troop(troop: MovableOrphanUnit)
+## Emitted when player tries to spawn a troop without enough mana
+signal on_not_enough_mana(troop: TroopResource)
 
 
 func _ready() -> void:
@@ -74,9 +76,9 @@ func try_spawn_troop(troop: TroopResource) -> void:
 		var offsets: Array[Vector2] = MovementUtilities.get_formation_offsets(troop.formation_size, troop.formation_spacing, troop.formation_max_columns)
 		for slot: Vector2 in offsets:
 			_spawn_troop(troop, slot)
-	# else, show warning
+	# else, emit signal for a feedback "not enough mana"
 	else:
-		push_warning("TODO - show warning when mana isn't enough")
+		on_not_enough_mana.emit(troop)
 
 #endregion
 
