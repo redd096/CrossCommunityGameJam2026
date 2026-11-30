@@ -95,6 +95,7 @@ visible = false
 layout_mode = 1
 
 [node name="GameOverMenuUI" parent="." unique_id=283290069 instance=ExtResource("6_6nfne")]
+process_mode = 2
 layout_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=551717942]
