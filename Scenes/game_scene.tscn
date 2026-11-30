@@ -327,6 +327,7 @@ drag_pan_speed = 0.25
 zoom_speed = 16.0
 zoom_min_dist = 10.0
 zoom_max_dist = 24.0
+mouse_scroll_speed = 10.0
 metadata/_custom_type_script = "uid://bw5f8x8auo2rf"
 
 [node name="CameraTarget" type="CharacterBody3D" parent="." unique_id=482148013]

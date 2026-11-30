@@ -15,6 +15,7 @@ class_name CameraSystem
 @export var zoom_speed: float
 @export var zoom_min_dist: float
 @export var zoom_max_dist: float
+@export var mouse_scroll_speed: float
 var velocity: Vector3 = Vector3.ZERO
 var zoom: float = 0.0
 var mouse_relative_pos: Vector2
@@ -28,6 +29,14 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if (event is InputEventMouseMotion):
 		mouse_relative_pos = event.screen_relative
+
+
+func _get_scroll_input() -> float:
+	if (Input.is_action_just_released("scroll_up")):
+		return -1.0
+	if (Input.is_action_just_released("scroll_down")):
+		return 1.0
+	return 0.0
 
 
 func _process(delta: float) -> void:
@@ -53,6 +62,9 @@ func _process(delta: float) -> void:
 	
 	if (enable_zoom):
 		var zoom_dir: float = Input.get_axis("camera_zoom_in", "camera_zoom_out")
+		
+		if (zoom_dir == 0.0):
+			zoom_dir = _get_scroll_input() * mouse_scroll_speed
 		
 		if (zoom_dir != 0.0):
 			var diff: Vector3 = (camera.global_position - camera_target.global_position).normalized()
