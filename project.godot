@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="CrossCommunityGameJam2026"
+config/name="Orphans Of Society"
 run/main_scene="uid://bwt1w747cui32"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://diishlyptg7a7"
 
 [autoload]
 
