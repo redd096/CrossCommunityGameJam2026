@@ -243,7 +243,7 @@ joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Base/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck" index="0" unique_id=1744821511]
-transform = Transform3D(1, 0, 0, -1.4210855e-14, -3.5527137e-15, 1, 0, -1, 0, 2.9802322e-08, 0.18848383, 0)
+transform = Transform3D(1, 0, 0, -1.4210855e-14, -3.5527137e-15, 1, 0, -1, 0, -0.007668, 0, 0.067172)
 shape = SubResource("CapsuleShape3D_x2tkj")
 
 [node name="Physical Bone Arm_R" type="PhysicalBone3D" parent="Cop_Base/Skeleton3D/PhysicalBoneSimulator3D" index="3" unique_id=1179582313]

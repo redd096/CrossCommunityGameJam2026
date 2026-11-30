@@ -1,11 +1,371 @@
 [gd_scene format=3 uid="uid://exsuavd4vgp3"]
 
 [ext_resource type="PackedScene" uid="uid://fuwpop7bqrso" path="res://Scenes/Units/enemy_unit.tscn" id="1_i445w"]
+[ext_resource type="PackedScene" uid="uid://b8hej2hrh22nu" path="res://Models/Cop/Cop_Antisommossa_Anim.fbx" id="2_mstru"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_q7ecl"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1m8kd"]
+animation = &"Attack"
 
-[node name="DefaultEnemyUnit" unique_id=1740296113 instance=ExtResource("1_i445w")]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2xca6"]
+animation = &"Idle"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Stickman" parent_id_path=PackedInt32Array(1435321724) index="0" unique_id=237428343]
-transform = Transform3D(0.49143046, 0, 0, 0, 1, -7.4365275e-08, 0, -1.6292067e-07, -0.45645082, 0, 2.7499576, -4.4802493e-07)
-mesh = SubResource("CapsuleMesh_q7ecl")
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xv6fl"]
+animation = &"Idle_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ps0yb"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wcve5"]
+animation = &"Idle_2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rd18i"]
+advance_mode = 2
+advance_expression = "animation_index == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ogvgi"]
+advance_mode = 2
+advance_expression = "animation_index == 1"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_j5oyb"]
+states/Idle/node = SubResource("AnimationNodeAnimation_ps0yb")
+states/Idle/position = Vector2(374, 87)
+states/Idle_2/node = SubResource("AnimationNodeAnimation_wcve5")
+states/Idle_2/position = Vector2(356, 156)
+states/Start/position = Vector2(206, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_rd18i"), "Start", "Idle_2", SubResource("AnimationNodeStateMachineTransition_ogvgi")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ke7k2"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ma002"]
+advance_mode = 2
+advance_expression = "not is_part_of_edited_scene()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dlei6"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.name == \"EnemyAttackState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sojij"]
+advance_mode = 2
+advance_expression = "state_machine.current_state.name != \"EnemyAttackState\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_po51k"]
+advance_mode = 2
+advance_expression = "velocity.length() <= 0.1"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wltp0"]
+advance_mode = 2
+advance_expression = "velocity.length() > 0.1"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mstru"]
+resource_local_to_scene = true
+states/Attack/node = SubResource("AnimationNodeAnimation_1m8kd")
+states/Attack/position = Vector2(622, 100)
+states/End/position = Vector2(764, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_2xca6")
+states/Idle/position = Vector2(230, -14)
+states/Idle_2/node = SubResource("AnimationNodeAnimation_xv6fl")
+states/Idle_2/position = Vector2(343, -14)
+states/Idle_StateMachine/node = SubResource("AnimationNodeStateMachine_j5oyb")
+states/Idle_StateMachine/position = Vector2(426, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_ke7k2")
+states/Run/position = Vector2(426, 205)
+states/Start/position = Vector2(247, 100)
+transitions = ["Start", "Idle_StateMachine", SubResource("AnimationNodeStateMachineTransition_ma002"), "Idle_StateMachine", "Attack", SubResource("AnimationNodeStateMachineTransition_dlei6"), "Attack", "Idle_StateMachine", SubResource("AnimationNodeStateMachineTransition_sojij"), "Run", "Idle_StateMachine", SubResource("AnimationNodeStateMachineTransition_po51k"), "Idle_StateMachine", "Run", SubResource("AnimationNodeStateMachineTransition_wltp0")]
+graph_offset = Vector2(-45, -70)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bvl0k"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i5gkq"]
+radius = 0.3
+height = 0.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1m373"]
+radius = 0.33
+height = 0.66
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qi2jc"]
+radius = 0.08
+height = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qteoh"]
+radius = 0.08
+height = 0.38
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_142p1"]
+radius = 0.08
+height = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a11hu"]
+radius = 0.08
+height = 0.38
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_20ffs"]
+radius = 0.09
+height = 0.25
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qscsr"]
+radius = 0.09
+height = 0.35
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nqhye"]
+radius = 0.09
+height = 0.25
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fpgb0"]
+radius = 0.09
+height = 0.35
+
+[node name="DefaultEnemyUnit" unique_id=1740296113 node_paths=PackedStringArray("ragdoll") instance=ExtResource("1_i445w")]
+spawn_height = -1.0
+ragdoll = NodePath("Components/UnitRagdollComponent")
+
+[node name="Stickman" parent="." index="0" unique_id=1435321724]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=668307469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="AnimationTree" parent="." index="4" unique_id=1314174622]
+root_node = NodePath("../Cop_Antisommossa_Anim")
+tree_root = SubResource("AnimationNodeStateMachine_mstru")
+anim_player = NodePath("../Cop_Antisommossa_Anim/AnimationPlayer")
+
+[node name="UnitRagdollComponent" parent="Components" parent_id_path=PackedInt32Array(296473590) index="5" unique_id=1357138044 node_paths=PackedStringArray("ragdoll")]
+ragdoll = NodePath("../../Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D")
+
+[node name="Cop_Antisommossa_Anim" parent="." index="7" unique_id=434185281 instance=ExtResource("2_mstru")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Cop_Antisommossa_Anim" index="0" unique_id=1288703392]
+bones/13/rotation = Quaternion(0.9965584, 8.787447e-19, -0.08289356, -5.045721e-17)
+bones/14/rotation = Quaternion(0.9687577, 2.7532196e-18, -0.2480091, -6.9104223e-17)
+bones/16/rotation = Quaternion(0, 0, 1, 4.9789963e-17)
+bones/17/rotation = Quaternion(0, 0, 0, 1)
+bones/21/rotation = Quaternion(0, 0, 1, 4.9789963e-17)
+bones/22/rotation = Quaternion(0, 0, 0, 1)
+bones/23/rotation = Quaternion(0, 0, 0, 1)
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Cop_Antisommossa_Anim/Skeleton3D" index="6" unique_id=1464638403]
+
+[node name="Physical Bone Root" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="0" unique_id=1137424907]
+transform = Transform3D(2.1937326e-07, -1, -6.314427e-09, -0.072222106, -9.5456585e-09, -0.9973886, 0.99738866, 2.192564e-07, -0.0722221, 1.4901161e-07, 0.59152776, -0.05989786)
+collision_layer = 0
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185245e-07, 1.4851413e-07, 0.07877783)
+body_offset = Transform3D(-0.072222106, -9.5456585e-09, -0.9973886, -2.1937326e-07, 1, 6.314427e-09, 0.99738866, 2.192564e-07, -0.0722221, 0.078572094, -1.4901161e-07, 0.0056896918)
+bone_name = "Root"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Root" index="0" unique_id=1035944184]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_bvl0k")
+
+[node name="Physical Bone Spine_2" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="1" unique_id=1492168342]
+transform = Transform3D(3.129461e-07, -1, 7.189554e-08, 0.19481984, -9.549849e-09, -0.9808391, 0.9808391, 3.2095642e-07, 0.19481984, -1.9080471e-07, 0.9406016, -0.076416895)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.7252903e-08, -1.8421183e-07, 0.09170107)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(0.19481984, -9.549849e-09, -0.9808391, -3.129461e-07, 1, -7.189554e-08, 0.9808391, 3.2095642e-07, 0.19481984, 0.089944005, 1.9080471e-07, -0.017865151)
+bone_name = "Spine_2"
+joint_constraints/swing_span = 19.999992
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Spine_2" index="0" unique_id=1560189304]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_i5gkq")
+
+[node name="Physical Bone Neck" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="2" unique_id=1401453389]
+transform = Transform3D(-8.293613e-07, -1, 1.17634e-07, -0.17556879, 2.980312e-08, -0.98446715, 0.9844672, -8.371318e-07, -0.17556877, -1.7974526e-07, 1.4823298, -0.05226488)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.0861626e-07, -1.4472668e-07, 0.29769242)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-0.17556879, 2.980312e-08, -0.98446715, 8.293613e-07, 1, -1.17634e-07, 0.9844672, -8.371318e-07, -0.17556877, 0.2930684, 1.7974526e-07, 0.052265283)
+bone_name = "Neck"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 19.999992
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Neck" index="0" unique_id=392835203]
+transform = Transform3D(1, 0, 0, -1.4210855e-14, -3.5527137e-15, 1, 0, -1, 0, -0.007668, 0, 0.067172)
+shape = SubResource("CapsuleShape3D_1m373")
+
+[node name="Physical Bone Arm_R" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="3" unique_id=1318760639]
+transform = Transform3D(-0.78412807, 0.2579509, 0.5644506, 0.49002367, -0.3007604, 0.8181809, 0.38081488, 0.91815275, 0.109432615, -0.3304386, 0.95591414, -0.20795801)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.2746266e-07, -2.1721964e-06, 0.11432986)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-2.566725e-06, 7.8231096e-07, -1.0000001, -1.3709068e-06, 1, 7.5250864e-07, 1, 1.2218952e-06, -2.5108457e-06, 0.114329875, 2.0861626e-06, 5.9604645e-08)
+bone_name = "Arm_R"
+joint_constraints/swing_span = 69.99999
+joint_constraints/twist_span = 30.0
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Arm_R" index="0" unique_id=866572996]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_qi2jc")
+
+[node name="Physical Bone Elbow_R" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="4" unique_id=851759447]
+transform = Transform3D(0.7613867, -0.42595795, 0.48872304, -0.51629096, 0.05753229, 0.85447866, -0.3920893, -0.9029119, -0.17611392, -0.44924042, 0.76749444, -0.20091504)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.4213716e-06, 1.372603e-06, 0.111033544)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-8.5681677e-07, 5.662441e-07, -1.0000001, -2.9802322e-08, 1, 5.2154064e-07, 0.99999976, -5.9604645e-08, -8.7171793e-07, 0.11103356, -1.4305115e-06, -2.3245811e-06)
+bone_name = "Elbow_R"
+joint_constraints/swing_span = 45.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Elbow_R" index="0" unique_id=1385204864]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_qteoh")
+
+[node name="Physical Bone Arm_R1" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="5" unique_id=760150301]
+transform = Transform3D(-0.7379683, -0.3066931, -0.60111743, -0.46068102, -0.42196128, 0.7808468, -0.49312857, 0.8531636, 0.17010637, 0.334633, 0.9601824, -0.21489163)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.3080578e-06, -4.1553294e-06, 0.11433026)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(0.9266466, 1.3411045e-06, 0.37593383, -1.758337e-06, 1, 8.940697e-07, -0.37593383, -1.4305115e-06, 0.9266464, -0.04298368, 4.053116e-06, -0.10594249)
+bone_name = "Arm_R1"
+joint_constraints/swing_span = 69.99999
+joint_constraints/twist_span = 30.0
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Arm_R1" index="0" unique_id=1216587292]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_142p1")
+
+[node name="Physical Bone Elbow_R1" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="6" unique_id=1553058368]
+transform = Transform3D(0.77971715, 0.4091613, -0.47394973, 0.55505174, -0.10138765, 0.8256138, 0.28975657, -0.90681183, -0.30615938, 0.45598194, 0.7792361, -0.20035356)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3001263e-06, -1.0597325e-06, 0.111031294)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-0.8723092, 1.1920929e-07, 0.4889548, -5.364418e-07, 1, -1.1920929e-06, -0.48895475, -1.3336539e-06, -0.87230885, -0.05428815, 1.1920929e-06, 0.09685421)
+bone_name = "Elbow_R1"
+joint_constraints/swing_span = 45.0
+joint_constraints/twist_span = 9.999996
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Elbow_R1" index="0" unique_id=370163945]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_a11hu")
+
+[node name="Physical Bone Leg_R" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="7" unique_id=1312511058]
+transform = Transform3D(-2.534216e-08, 1, -1.18403506e-07, -7.1525574e-07, 1.18403484e-07, 1, 1, 2.5342246e-08, 7.1525574e-07, -0.2059979, 0.37084073, -0.12774266)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.222471e-06, 1.4582383e-06, 0.10831973)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(7.1525574e-07, -1.18403484e-07, -1, -2.534216e-08, 1, -1.18403506e-07, 1, 2.5342246e-08, 7.1525574e-07, 0.10831973, -1.4454126e-06, -8.299947e-06)
+bone_name = "Leg_R"
+joint_constraints/swing_span = 45.0
+joint_constraints/twist_span = 15.0
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Leg_R" index="0" unique_id=764727190]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_20ffs")
+
+[node name="Physical Bone Leg2_R" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="8" unique_id=1586155592]
+transform = Transform3D(2.0354506e-08, 1, -2.8296228e-08, 1.2815002e-06, 2.8296201e-08, 1, 1, -2.0354548e-08, -1.2815002e-06, -0.20599677, 0.19027132, -0.12772645)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.819925e-06, 3.1496904e-07, 0.07225281)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-1.2815002e-06, -2.8296201e-08, -1, 2.0354506e-08, 1, -2.8296228e-08, 1, -2.0354548e-08, -1.2815002e-06, 0.07225281, -3.1292439e-07, 7.912517e-06)
+bone_name = "Leg2_R"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 4.999998
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Leg2_R" index="0" unique_id=1064232875]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_qscsr")
+
+[node name="Physical Bone Leg_R1" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="9" unique_id=172330429]
+transform = Transform3D(-4.9330993e-08, 1, -4.0550617e-08, 2.30968e-06, 4.055073e-08, 1, 1, 4.9330893e-08, -2.30968e-06, 0.2059954, 0.37084058, -0.12773363)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.2036908e-07, 1.1070783e-06, 0.10831943)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-2.30968e-06, -4.055073e-08, -1, -4.9330993e-08, 1, -4.0550617e-08, 1, 4.9330893e-08, -2.30968e-06, 0.10831943, -1.1026859e-06, 6.7055225e-07)
+bone_name = "Leg_R1"
+joint_constraints/swing_span = 45.0
+joint_constraints/twist_span = 15.0
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Leg_R1" index="0" unique_id=1424415543]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_nqhye")
+
+[node name="Physical Bone Leg2_R1" type="PhysicalBone3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="10" unique_id=1350337643]
+transform = Transform3D(-3.065361e-08, 1, -2.8390756e-08, 9.2387177e-07, 2.8390783e-08, 1, 1, 3.065358e-08, -9.2387177e-07, 0.2059961, 0.19026375, -0.12773392)
+collision_layer = 0
+joint_type = 2
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.20671e-07, 4.043829e-07, 0.07226026)
+joint_rotation = Vector3(0, 1.5707964, 0)
+body_offset = Transform3D(-9.2387177e-07, -2.8390783e-08, -1, -3.065361e-08, 1, -2.8390756e-08, 1, 3.065358e-08, -9.2387177e-07, 0.07226026, -4.0233135e-07, 3.874302e-07)
+bone_name = "Leg2_R1"
+joint_constraints/swing_span = 30.0
+joint_constraints/twist_span = 4.999998
+joint_constraints/bias = 0.3
+joint_constraints/softness = 0.8
+joint_constraints/relaxation = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cop_Antisommossa_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Leg2_R1" index="0" unique_id=1121420467]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_fpgb0")
+
+[node name="nurbsCircle3" parent="Cop_Antisommossa_Anim" index="2" unique_id=2137468521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="nurbsCircle4" parent="Cop_Antisommossa_Anim" index="3" unique_id=693649503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="nurbsCircle5" parent="Cop_Antisommossa_Anim" index="4" unique_id=1870980369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="nurbsCircle6" parent="Cop_Antisommossa_Anim" index="5" unique_id=1703300134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ikHandle1" parent="Cop_Antisommossa_Anim" index="10" unique_id=1353887654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ikHandle2" parent="Cop_Antisommossa_Anim" index="11" unique_id=1055896563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ikHandle3" parent="Cop_Antisommossa_Anim" index="12" unique_id=239337177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ikHandle4" parent="Cop_Antisommossa_Anim" index="13" unique_id=487338402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="nurbsCircle7" parent="Cop_Antisommossa_Anim" index="14" unique_id=175683588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[editable path="Cop_Antisommossa_Anim"]

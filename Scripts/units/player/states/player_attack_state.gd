@@ -95,7 +95,8 @@ func _launch_projectile(flight_time: float) -> void:
 	tween.tween_callback(projectile.queue_free)
 
 
-func _projectile_tween(weight: float, target: OrphanUnit, projectile: Node3D, start: Vector3) -> void:
+## target is Node3D, but we use Variant to avoid errors if the target is destroyed when call this function
+func _projectile_tween(weight: float, target: Variant, projectile: Node3D, start: Vector3) -> void:
 	# follow the target: lerp from start to its current position
-	if is_instance_valid(target):
-		projectile.global_position = start.lerp(target.global_position + Vector3.UP * projectile_target_height, weight)
+	if is_instance_valid(target) and target is Node3D:
+		projectile.global_position = start.lerp((target as Node3D).global_position + Vector3.UP * projectile_target_height, weight)
