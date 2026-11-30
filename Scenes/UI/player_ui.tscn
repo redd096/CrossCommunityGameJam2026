@@ -103,7 +103,7 @@ layout_mode = 1
 stream = ExtResource("6_deklj")
 volume_db = -6.0
 autoplay = true
-parameters/looping = false
+parameters/looping = true
 script = ExtResource("7_nwg7q")
 metadata/_custom_type_script = "uid://byxr0o64ht2l1"
 
