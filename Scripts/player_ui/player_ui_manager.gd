@@ -2,6 +2,7 @@ class_name PlayerUIManager extends Control
 ## Manager used to update the UI of the player
 
 @export var player_manager: PlayerManager
+@export var game_over_manager: GameOverManager
 @export var mana_slider: Slider
 @export var mana_label: Label
 @export var button_prefab: PackedScene ## PlayerUISpawnButton
@@ -27,6 +28,8 @@ func _ready() -> void:
 	# connect events
 	player_manager.on_update_mana.connect(set_mana)
 	player_manager.on_not_enough_mana.connect(_on_not_enough_mana)
+	game_over_manager.on_win.connect(_on_game_win)
+	game_over_manager.on_win.connect(_on_game_lose)
 	# set default values
 	set_mana(player_manager.current_mana, player_manager.max_mana)
 	set_spawnable_troops(player_manager.spawnable_troops)
@@ -105,3 +108,11 @@ class NotEnoughManaStruct:
 		start_position = start_pos
 
 #endregion
+
+
+func _on_game_win() -> void:
+	print("------------------- WON!")
+
+
+func _on_game_lose() -> void:
+	print("------------------- LOST!")

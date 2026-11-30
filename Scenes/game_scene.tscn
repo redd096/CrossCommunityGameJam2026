@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://dwguokvu7yqrg" path="res://Models/Tree/Tree_2.fbx" id="32_juer4"]
 [ext_resource type="Texture2D" uid="uid://cal14dvw7uh5f" path="res://Models/Grass.png" id="34_juer4"]
 [ext_resource type="Texture2D" uid="uid://b1qyjtq2f5wbn" path="res://Models/Rocks/Rocks_LOW_standardSurface1_BaseColor_sRGB.1001.png" id="35_udify"]
+[ext_resource type="Script" uid="uid://debsiea4p8hgu" path="res://Scripts/managers/game_over_manager.gd" id="37_obvom"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1ixah"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1362,6 +1363,12 @@ script = ExtResource("15_r6p07")
 trigger_nodes = [NodePath("../../Map/MapNode_J"), NodePath("../../Map/MapNode_K")]
 spawnable_troops = Array[ExtResource("10_0dtrj")]([SubResource("Resource_r8tlv"), SubResource("Resource_wtpuo")])
 metadata/_custom_type_script = "uid://fp1sf7i6fw4w"
+
+[node name="GameOverManager" type="Node" parent="." unique_id=1598502466 node_paths=PackedStringArray("player_manager", "enemy_manager")]
+script = ExtResource("37_obvom")
+player_manager = NodePath("../PlayerManager")
+enemy_manager = NodePath("../EnemyManager")
+metadata/_custom_type_script = "uid://debsiea4p8hgu"
 
 [node name="---------------------------2" type="Node" parent="." unique_id=851933575]
 
