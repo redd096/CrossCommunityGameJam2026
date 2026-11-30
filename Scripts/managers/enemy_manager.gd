@@ -3,9 +3,13 @@ class_name EnemyManager
 
 @export var spawner: MapNode
 @export var spawnable_troops: Array[EnemySpawnChance] ## every time, one of these is picked randomly by its percentage
+@export var start_interval: float = 6.0
 @export var spawn_interval: float = 2.0
 
 var spawn_timer : float
+
+func _ready() -> void:
+	spawn_timer -= start_interval
 
 func _process(delta: float) -> void:
 	# increase spawn timer
