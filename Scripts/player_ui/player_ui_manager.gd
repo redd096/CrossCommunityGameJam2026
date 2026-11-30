@@ -6,6 +6,14 @@ class_name PlayerUIManager extends Control
 @export var mana_label: Label
 @export var button_prefab: PackedScene ## PlayerUISpawnButton
 @export var buttons_container: Control
+@export var pause_menu : Control
+
+
+func _input(event: InputEvent) -> void :
+	if (Input.is_action_just_pressed("pause")):
+		get_tree().paused = true
+		if (pause_menu != null):
+			pause_menu.visible = true
 
 
 func _ready() -> void:

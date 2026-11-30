@@ -4,14 +4,14 @@ extends Node
 @export var quit : Button
 
 
-func on_start() -> void:
+func _on_start() -> void:
 	get_tree().change_scene_to_file("res://Scenes/game_scene.tscn")
 
 
-func on_quit() -> void:
+func _on_quit() -> void:
 	get_tree().quit()
 
 
 func _ready() -> void:
-	start.pressed.connect(on_start)
-	quit.pressed.connect(on_quit)
+	start.pressed.connect(_on_start)
+	quit.pressed.connect(_on_quit)
