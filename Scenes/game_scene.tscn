@@ -1432,7 +1432,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 15)
 shape = SubResource("BoxShape3D_3bdn3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CameraBounds" unique_id=1660422963]
-transform = Transform3D(6.636034, 0, 0, 0, 1, 0, 0, 0, 6.367506, 0.8265724, 0.053920746, -33.289642)
+transform = Transform3D(6.636034, 0, 0, 0, 1, 0, 0, 0, 6.367506, 0.6590805, -3.8146973e-06, -33.263016)
 material_override = SubResource("StandardMaterial3D_juer4")
 mesh = SubResource("BoxMesh_vjqbb")
 
