@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cufgpjdrjxanp"]
+[gd_scene format=3 uid="uid://bdloyhrdfkh41"]
 
 [ext_resource type="Script" uid="uid://dh7ryi52cb4rf" path="res://Scripts/managers/player_manager.gd" id="1_0dtrj"]
 [ext_resource type="Script" uid="uid://dq42um1m8nncq" path="res://Scripts/troop_resource.gd" id="2_nobqo"]
