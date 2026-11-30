@@ -76,20 +76,22 @@ func _try_select(target: CollisionObject3D) -> void:
 	if not is_instance_valid(current_hover):
 		return
 
-	# the collider of a MapNode is its tower, 
-	# which is an OrphanUnit but not a MovableOrphanUnit
-	if target is OrphanUnit and not target is MovableOrphanUnit:
-		_try_select_spawner((target as OrphanUnit).current_map_node)
-	# or it is an arrow to select a path
-	elif target is PathPlayerSelector:
+	# # the collider of a MapNode is its tower, 
+	# # which is an OrphanUnit but not a MovableOrphanUnit
+	# if target is OrphanUnit and not target is MovableOrphanUnit:
+	# 	_try_select_spawner((target as OrphanUnit).current_map_node)
+
+	# # or check if hit is an arrow to select a path
+	# elif target is PathPlayerSelector:
+	if target is PathPlayerSelector:
 		var arrow: PathPlayerSelector = target as PathPlayerSelector
 		arrow.map_node.set_selected_path(arrow.map_path)
 
 
-func _try_select_spawner(map_node: MapNode) -> void:
-	# be sure it isn't our current selected spawner and it is player faction
-	if map_node != player_manager.current_spawner and map_node.current_faction == UnitUtilities.ECharacterFaction.PLAYER:
-		# then set this as player spawner
-		player_manager.set_spawner(map_node)
+# func _try_select_spawner(map_node: MapNode) -> void:
+# 	# be sure it isn't our current selected spawner and it is player faction
+# 	if map_node != player_manager.current_spawner and map_node.current_faction == UnitUtilities.ECharacterFaction.PLAYER:
+# 		# then set this as player spawner
+# 		player_manager.set_spawner(map_node)
 
 #endregion

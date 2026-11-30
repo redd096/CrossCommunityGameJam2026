@@ -14,7 +14,6 @@
 radius = 4.0
 
 [node name="Tower_Player" unique_id=589175981 node_paths=PackedStringArray("state_machine") instance=ExtResource("1_base")]
-collision_layer = 24
 state_machine = NodePath("Components/TowerStateMachineComponent")
 
 [node name="MeshInstance3D" parent="." index="0" unique_id=710792575]
