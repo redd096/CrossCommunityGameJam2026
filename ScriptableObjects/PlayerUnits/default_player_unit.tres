@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_jmfbp")
 troop_prefab = ExtResource("3_ic5m3")
+attack_delay = 0.6
 troop_name = &"Default Troop"
 icon = ExtResource("1_c0xou")
 metadata/_custom_type_script = "uid://dq42um1m8nncq"

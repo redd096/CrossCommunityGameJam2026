@@ -6,11 +6,11 @@ class_name MovableOrphanUnit
 @export var spawn_height: float = 1.0 ## fix spawn height, to avoid see unit half in the ground
 @export var ragdoll: UnitRagdollComponent
 
-var idle_index: int
+var animation_index: int
 
 func _ready() -> void:
-	# random idle animation
-	idle_index = randi_range(0, 1)
+	# random index used by the AnimationTree to pick between animation variants (e.g. Idle/Idle_2, Attack/Kick)
+	animation_index = randi_range(0, 1)
 
 
 func on_die(_attacker_faction: UnitUtilities.ECharacterFaction, _damage : float, from_position: Vector3) -> void:

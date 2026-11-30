@@ -20,11 +20,11 @@ animation = &"Idle_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tsfxm"]
 advance_mode = 2
-advance_expression = "idle_index == 0"
+advance_expression = "animation_index == 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jb78m"]
 advance_mode = 2
-advance_expression = "idle_index == 1"
+advance_expression = "animation_index == 1"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_iwnjs"]
 states/Idle/node = SubResource("AnimationNodeAnimation_gvo6c")

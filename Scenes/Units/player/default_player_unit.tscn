@@ -6,6 +6,30 @@
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vlyqp"]
 animation = &"Attack"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kick1"]
+animation = &"Kick"
+use_custom_timeline = true
+timeline_length = 0.6
+stretch_time_scale = false
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_atk0"]
+advance_mode = 2
+advance_expression = "animation_index == 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_atk1"]
+advance_mode = 2
+advance_expression = "animation_index == 1"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_attack"]
+states/Attack/node = SubResource("AnimationNodeAnimation_vlyqp")
+states/Attack/position = Vector2(374, 87)
+states/Kick/node = SubResource("AnimationNodeAnimation_kick1")
+states/Kick/position = Vector2(356, 156)
+states/Start/position = Vector2(206, 100)
+transitions = ["Start", "Attack", SubResource("AnimationNodeStateMachineTransition_atk0"), "Start", "Kick", SubResource("AnimationNodeStateMachineTransition_atk1")]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r0mnj"]
 animation = &"Idle"
 
@@ -34,15 +58,15 @@ advance_expression = "velocity.length() > 0.1"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vlyqp"]
 resource_local_to_scene = true
-states/Attack/node = SubResource("AnimationNodeAnimation_vlyqp")
-states/Attack/position = Vector2(622, 100)
+states/Attack_StateMachine/node = SubResource("AnimationNodeStateMachine_attack")
+states/Attack_StateMachine/position = Vector2(622, 100)
 states/End/position = Vector2(764, 100)
 states/Idle/node = SubResource("AnimationNodeAnimation_r0mnj")
 states/Idle/position = Vector2(426, 100)
 states/Run/node = SubResource("AnimationNodeAnimation_126wj")
 states/Run/position = Vector2(426, 205)
 states/Start/position = Vector2(247, 100)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_gphr7"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_4p2ta"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_iuugs"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_cjvko"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_tbrkv")]
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_gphr7"), "Idle", "Attack_StateMachine", SubResource("AnimationNodeStateMachineTransition_4p2ta"), "Attack_StateMachine", "Idle", SubResource("AnimationNodeStateMachineTransition_iuugs"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_cjvko"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_tbrkv")]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fhiat"]
 radius = 0.2
@@ -178,7 +202,7 @@ ragdoll = NodePath("../../Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D")
 [node name="Rebel_Basic_Anim" parent="." index="7" unique_id=1862439068 instance=ExtResource("2_vlyqp")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Rebel_Basic_Anim" index="1" unique_id=364743752]
+[node name="Skeleton3D" parent="Rebel_Basic_Anim" index="1" unique_id=1060570431]
 bones/2/position = Vector3(0.1968471, 1.2053409e-17, 0)
 bones/3/position = Vector3(0.1654576, 1.0131357e-17, 0)
 bones/4/position = Vector3(0.14379252, 8.804752e-18, 0)
@@ -224,10 +248,10 @@ bones/30/rotation = Quaternion(1.2924697e-26, 0, 0, 1)
 [node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Rebel_Basic_Anim/Skeleton3D" index="2" unique_id=649873253]
 
 [node name="Physical Bone Root" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="0" unique_id=119567197]
-transform = Transform3D(0.999737, 0.02272422, -0.0031014143, -0.0031365424, 0.0015103684, -0.999994, -0.0227194, 0.99974066, 0.0015812466, 0.00021583251, 0.55458415, -0.10168798)
+transform = Transform3D(0.999737, 0.022724215, -0.0031014406, -0.0031365429, 0.0015092329, -0.999994, -0.022719398, 0.99974066, 0.0015801114, 0.00021583244, 0.5545841, -0.10168798)
 collision_layer = 0
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.752223e-09, 2.9244197e-07, 0.06959064)
-body_offset = Transform3D(1.0000002, 1.0319054e-06, -5.4060365e-09, -5.4169504e-09, -3.1315722e-06, -1.0000002, -1.0319054e-06, 1.0000001, -3.1316886e-06, 1.0128133e-08, 0.06959066, -7.4505806e-08)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.832515e-09, 3.7146293e-07, 0.06959058)
+body_offset = Transform3D(1.0000002, 1.0300428e-06, -5.9262675e-09, -5.8862497e-09, -4.267087e-06, -1.0000002, -1.0300428e-06, 1.0000001, -4.2672036e-06, 1.0244548e-08, 0.0695906, -7.4505806e-08)
 bone_name = "Root"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone Root" index="0" unique_id=399947011]
@@ -235,15 +259,15 @@ transform = Transform3D(1.0000001, -3.1286618e-10, 0, -1.8626451e-09, 1.1641532e
 shape = SubResource("CapsuleShape3D_fhiat")
 
 [node name="Physical Bone Spine_2" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="1" unique_id=844074387]
-transform = Transform3D(0.022719514, -0.9997371, -0.0031039622, 0.0015135024, 0.0031391548, -0.999994, 0.9997407, 0.022714678, 0.0015844246, 0.001773706, 1.0586872, -0.10264692)
+transform = Transform3D(0.022719514, -0.9997371, -0.0031039622, 0.0015135024, 0.0031391548, -0.999994, 0.9997407, 0.022714678, 0.0015844246, 0.0017739484, 1.0597448, -0.10271552)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00016039699, -2.067902e-06, 0.07220887)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.00022737772, -3.5873509e-06, 0.07326661)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(-1.2340024e-08, 2.6247944e-06, -1.0000002, 3.6861748e-06, 1.0000001, 2.6247726e-06, 1, -3.6861748e-06, -1.2456439e-08, 0.07220888, 1.8777791e-06, -0.0001603961)
+body_offset = Transform3D(-1.2340024e-08, 2.6247944e-06, -1.0000002, 3.6861748e-06, 1.0000001, 2.6247726e-06, 1, -3.6861748e-06, -1.2456439e-08, 0.073266625, 3.3942051e-06, -0.00022737682)
 bone_name = "Spine_2"
-joint_constraints/swing_span = 19.999996
-joint_constraints/twist_span = 9.999998
+joint_constraints/swing_span = 19.999994
+joint_constraints/twist_span = 9.999997
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -253,15 +277,15 @@ transform = Transform3D(1.0000001, 1.1641532e-10, 1.8626451e-09, 0, 3.1286618e-1
 shape = SubResource("CapsuleShape3D_hbjg8")
 
 [node name="Physical Bone Neck" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="2" unique_id=1757980235]
-transform = Transform3D(0.021630269, -0.999737, -0.007623566, -0.20030825, 0.003137124, -0.9797279, 0.97949415, 0.022718843, -0.2001877, 0.002818087, 1.2341342, -0.080847695)
+transform = Transform3D(0.021630442, -0.999737, -0.0076229023, -0.20027873, 0.0031371242, -0.97973394, 0.97950023, 0.022718783, -0.20015818, 0.002818087, 1.2341342, -0.080847695)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.00051923655, -3.3811557e-06, 0.10611871)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.00052243285, -3.3798417e-06, 0.106118694)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(-0.20179188, 5.879119e-07, -0.97942865, -3.46452e-07, 1.0000002, 6.7288056e-07, 0.9794285, 4.7683716e-07, -0.20179185, 0.10383093, 3.3095712e-06, 0.021922447)
+body_offset = Transform3D(-0.20176235, 5.877737e-07, -0.9794347, -2.8871e-07, 1.0000002, 6.6077337e-07, 0.9794346, 4.172325e-07, -0.20176233, 0.10383093, 3.3095712e-06, 0.021922447)
 bone_name = "Neck"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 19.999996
+joint_constraints/twist_span = 19.999994
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -271,12 +295,12 @@ transform = Transform3D(1.0000001, 0, -1.8626451e-09, 0, 4.656613e-10, 1.0000001
 shape = SubResource("CapsuleShape3D_pgorx")
 
 [node name="Physical Bone Arm_R" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="3" unique_id=667015245]
-transform = Transform3D(-0.8582853, 0.021841435, 0.5127079, 0.5028152, -0.16392583, 0.848708, 0.102583066, 0.98623085, 0.12971292, -0.35701016, 0.8978259, -0.20454252)
+transform = Transform3D(-0.8582853, 0.021841453, 0.5127079, 0.5028152, -0.16392587, 0.848708, 0.1025831, 0.98623085, 0.12971295, -0.35701048, 0.89782584, -0.20454206)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7017683e-06, -1.0337691e-06, 0.119933724)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0001264e-06, -1.4966365e-06, 0.119933866)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(3.5064295e-07, 0.07559529, -0.9971383, -6.631017e-07, 0.99713844, 0.07559526, 1, 6.7055225e-07, 2.7380884e-07, 0.11959058, -0.00906539, 1.66893e-06)
+body_offset = Transform3D(3.487803e-07, 0.075595304, -0.9971383, -6.2584877e-07, 0.99713844, 0.07559529, 1, 6.3329935e-07, 2.766028e-07, 0.11959076, -0.009064943, 1.9669533e-06)
 bone_name = "Arm_R"
 joint_constraints/swing_span = 69.99999
 joint_constraints/twist_span = 30.0
@@ -289,15 +313,15 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_tkwvg")
 
 [node name="Physical Bone Elbow_R" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="4" unique_id=667393074]
-transform = Transform3D(-0.8769479, 0.12837526, 0.46312225, 0.46456802, -0.020274417, 0.8853053, 0.123040855, 0.9915184, -0.041859426, -0.4640053, 0.7090355, -0.21599808)
+transform = Transform3D(-0.876948, 0.12837523, 0.46312216, 0.46456787, -0.020274555, 0.88530546, 0.1230409, 0.99151844, -0.041859273, -0.46400562, 0.7090379, -0.21599823)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.91507e-06, 1.1651755e-05, 0.09827471)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.497597e-06, 1.187445e-05, 0.09827272)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(-0.10067391, -0.09178476, -0.99067676, 2.0340085e-06, 0.9957356, -0.09225369, 0.9949196, -0.00928954, -0.10024445, 0.09736022, 0.009054601, 0.00984472)
+body_offset = Transform3D(-0.100673735, -0.09178461, -0.9906767, 2.0861626e-06, 0.9957355, -0.09225355, 0.99491966, -0.009289563, -0.10024422, 0.09735814, 0.009054184, 0.009845912)
 bone_name = "Elbow_R"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999997
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -307,12 +331,12 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_iy8wv")
 
 [node name="Physical Bone Arm_L" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="5" unique_id=1385558516]
-transform = Transform3D(-0.69272566, -0.6187213, -0.37056065, -0.27377352, -0.24975258, 0.9288013, -0.6672177, 0.74485403, 0.0036205195, 0.33891097, 0.8863344, -0.20283078)
+transform = Transform3D(-0.69272584, -0.61872005, -0.3705624, -0.27377346, -0.24975532, 0.9288005, -0.66721743, 0.7448543, 0.0036228213, 0.3389111, 0.8863341, -0.20283084)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.715076e-06, -3.3727847e-06, 0.119966164)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.741153e-06, -3.6964193e-06, 0.11996649)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(0.90805936, -0.03166139, 0.4176439, -4.7683716e-07, 0.99713886, 0.075593755, -0.41884223, -0.06864385, 0.905461, -0.050096244, -0.00906533, -0.108628154)
+body_offset = Transform3D(0.90805936, -0.03166291, 0.41764364, -1.7881393e-07, 0.9971386, 0.07559674, -0.41884214, -0.06864646, 0.9054608, -0.050096333, -0.00906539, -0.10862845)
 bone_name = "Arm_L"
 joint_constraints/swing_span = 69.99999
 joint_constraints/twist_span = 30.0
@@ -325,15 +349,15 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_2ejje")
 
 [node name="Physical Bone Elbow_L" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="6" unique_id=912922534]
-transform = Transform3D(-0.667946, -0.6764658, -0.3102295, -0.3404753, -0.09290616, 0.9356522, -0.6617589, 0.7305906, -0.16826358, 0.41383404, 0.683027, -0.18672723)
+transform = Transform3D(-0.66794646, -0.6764652, -0.31022957, -0.34047502, -0.09290633, 0.9356523, -0.66175854, 0.730591, -0.16826306, 0.413834, 0.6830272, -0.1867273)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1213124e-06, 7.3295087e-07, 0.0982755)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1026859e-06, 7.385388e-07, 0.09827535)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(0.88971364, 0.042113632, 0.45457298, 1.4007092e-06, 0.9957358, -0.09225209, -0.45651954, 0.0820785, 0.88591945, -0.044672415, 0.00906539, -0.08706474)
+body_offset = Transform3D(0.8897138, 0.042112947, 0.45457268, 1.937151e-06, 0.9957358, -0.09225169, -0.4565192, 0.082078405, 0.8859197, -0.04467234, 0.00906533, -0.087064624)
 bone_name = "Elbow_L"
 joint_constraints/swing_span = 45.0
-joint_constraints/twist_span = 9.999998
+joint_constraints/twist_span = 9.999997
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -343,12 +367,12 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_3k7mq")
 
 [node name="Physical Bone Leg_R" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="7" unique_id=1638145649]
-transform = Transform3D(0.022797378, 0.99973696, 0.002532198, 0.026524942, -0.0031368192, 0.99964327, 0.9993882, -0.022722078, -0.026589474, -0.15960883, 0.29911482, -0.08274427)
+transform = Transform3D(0.022799658, 0.9997369, 0.0025320798, 0.026526198, -0.0031367901, 0.9996432, 0.99938816, -0.022724358, -0.026590735, -0.15960883, 0.29911482, -0.08274427)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6111415e-05, -0.00018187279, 0.10267182)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6240869e-05, -0.00018186362, 0.10267182)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(-0.02501208, 2.7824353e-07, -0.9996874, 3.7178397e-06, 1.0000002, 1.8504215e-07, 0.9996873, -3.7122518e-06, -0.025012076, 0.10264012, 0.00018185377, 0.0025519282)
+body_offset = Transform3D(-0.025013342, 2.455272e-07, -0.9996873, 5.993992e-06, 1.0000002, 9.5402356e-08, 0.9996873, -5.993992e-06, -0.02501334, 0.10264012, 0.00018185377, 0.0025519282)
 bone_name = "Leg_R"
 joint_constraints/swing_span = 45.0
 joint_constraints/twist_span = 15.0
@@ -361,15 +385,15 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_c3n4e")
 
 [node name="Physical Bone Knee_R" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="8" unique_id=454757231]
-transform = Transform3D(0.022594236, 0.9997369, 0.003961601, -0.036422472, -0.0031368402, 0.9993316, 0.9990811, -0.022723425, 0.036342014, -0.16028894, 0.12939449, -0.08245688)
+transform = Transform3D(0.022594236, 0.9997369, 0.003961601, -0.036422465, -0.0031368404, 0.99933165, 0.9990811, -0.022723425, 0.03634201, -0.16028894, 0.12939437, -0.08245691)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.7511573e-06, -2.7749176e-05, 0.06756399)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.725313e-06, -2.7749193e-05, 0.067564115)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(0.037925962, 2.9704825e-07, -0.9992808, 5.0421804e-06, 1.0000002, 4.892936e-07, 0.99928063, -5.058944e-06, 0.037925962, 0.06751566, 2.771616e-05, -0.0025556833)
+body_offset = Transform3D(0.037925955, 2.9728108e-07, -0.99928075, 5.0421804e-06, 1.0000002, 4.895264e-07, 0.99928063, -5.058944e-06, 0.03792595, 0.067515776, 2.771616e-05, -0.002555713)
 bone_name = "Knee_R"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 4.999999
+joint_constraints/twist_span = 4.9999986
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -379,12 +403,12 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_t2qri")
 
 [node name="Physical Bone Leg_L" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="9" unique_id=644204487]
-transform = Transform3D(0.022799658, 0.9997369, 0.0025320754, 0.026526276, -0.0031367873, 0.9996432, 0.99938816, -0.022724357, -0.026590813, 0.15931384, 0.29832828, -0.089985624)
+transform = Transform3D(0.022799658, 0.9997369, 0.002532076, 0.026526246, -0.0031367876, 0.9996432, 0.9993881, -0.022724357, -0.026590783, 0.15931384, 0.29832813, -0.089985624)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.6663918e-06, -3.969645e-07, 0.10245877)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.667323e-06, -3.969645e-07, 0.102458924)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(-0.02501342, 2.4273686e-07, -0.9996873, 5.993992e-06, 1.0000002, 9.278301e-08, 0.9996873, -5.9921294e-06, -0.025013419, 0.10242686, 3.874302e-07, 0.0025581792)
+body_offset = Transform3D(-0.02501339, 2.429697e-07, -0.9996873, 5.993992e-06, 1.0000002, 9.278301e-08, 0.99968725, -5.9921294e-06, -0.025013389, 0.102427006, 3.874302e-07, 0.0025581792)
 bone_name = "Leg_L"
 joint_constraints/swing_span = 45.0
 joint_constraints/twist_span = 15.0
@@ -397,15 +421,15 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_ve7n8")
 
 [node name="Physical Bone Knee_L" type="PhysicalBone3D" parent="Rebel_Basic_Anim/Skeleton3D/PhysicalBoneSimulator3D" index="10" unique_id=448672977]
-transform = Transform3D(0.022587147, 0.9997371, 0.003961209, -0.036416736, -0.003136837, 0.99933183, 0.99908143, -0.02271631, 0.036336306, 0.15881512, 0.12825646, 0.9289139)
+transform = Transform3D(0.022587117, 0.9997371, 0.003961208, -0.036416736, -0.003136837, 0.9993318, 0.99908143, -0.02271628, 0.036336306, 0.15882437, 0.12815809, 0.92899317)
 collision_layer = 0
 joint_type = 2
-joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0176978, 0.023110388, 0.030687746)
+joint_offset = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.0177809, 0.02310261, 0.030783135)
 joint_rotation = Vector3(0, 1.5707964, 0)
-body_offset = Transform3D(0.037924755, 3.0464435e-07, -0.99928075, -2.0693988e-06, 1.0000002, 2.2700988e-07, 0.99928063, 2.058223e-06, 0.03792475, 0.06926161, -0.023112506, 1.0158019)
+body_offset = Transform3D(0.037924755, 3.0469164e-07, -0.9992808, -2.099201e-06, 1.0000002, 2.2584572e-07, 0.99928063, 2.0880252e-06, 0.03792475, 0.06936008, -0.023104757, 1.0158813)
 bone_name = "Knee_L"
 joint_constraints/swing_span = 30.0
-joint_constraints/twist_span = 4.999999
+joint_constraints/twist_span = 4.9999986
 joint_constraints/bias = 0.3
 joint_constraints/softness = 0.8
 joint_constraints/relaxation = 1.0
@@ -414,34 +438,34 @@ joint_constraints/relaxation = 1.0
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_ix6xy")
 
-[node name="nurbsCircle2" parent="Rebel_Basic_Anim" index="3" unique_id=2087140432]
+[node name="nurbsCircle2" parent="Rebel_Basic_Anim" index="3" unique_id=1087239341]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="nurbsCircle3" parent="Rebel_Basic_Anim/nurbsCircle2" index="0" unique_id=1547306030]
+[node name="nurbsCircle3" parent="Rebel_Basic_Anim/nurbsCircle2" index="0" unique_id=1202114150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9535707e-16, 0.6452807, 3.1016856e-16)
 
-[node name="nurbsCircle4" parent="Rebel_Basic_Anim/nurbsCircle2" index="1" unique_id=1868284203]
+[node name="nurbsCircle4" parent="Rebel_Basic_Anim/nurbsCircle2" index="1" unique_id=27937582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="nurbsCircle5" parent="Rebel_Basic_Anim/nurbsCircle2" index="2" unique_id=1554909811]
+[node name="nurbsCircle5" parent="Rebel_Basic_Anim/nurbsCircle2" index="2" unique_id=609682109]
 transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0)
 
-[node name="nurbsCircle6" parent="Rebel_Basic_Anim" index="4" unique_id=274257510]
+[node name="nurbsCircle6" parent="Rebel_Basic_Anim" index="4" unique_id=1194311574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="nurbsCircle7" parent="Rebel_Basic_Anim" index="5" unique_id=389352104]
+[node name="nurbsCircle7" parent="Rebel_Basic_Anim" index="5" unique_id=801221943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="ikHandle1" parent="Rebel_Basic_Anim" index="10" unique_id=1530273974]
+[node name="ikHandle1" parent="Rebel_Basic_Anim" index="10" unique_id=971503690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="ikHandle2" parent="Rebel_Basic_Anim" index="11" unique_id=463328450]
+[node name="ikHandle2" parent="Rebel_Basic_Anim" index="11" unique_id=1993346882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="ikHandle3" parent="Rebel_Basic_Anim" index="12" unique_id=459728928]
+[node name="ikHandle3" parent="Rebel_Basic_Anim" index="12" unique_id=2029040884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="ikHandle4" parent="Rebel_Basic_Anim" index="13" unique_id=41946561]
+[node name="ikHandle4" parent="Rebel_Basic_Anim" index="13" unique_id=1416251049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [editable path="Rebel_Basic_Anim"]
