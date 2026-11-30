@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cbroc22frucot" path="res://Scripts/menu/main_menu.gd" id="1_m1gix"]
 [ext_resource type="Theme" uid="uid://pb7dmhsxpk3" path="res://Themes/main_menu_title.tres" id="1_q4h2x"]
 [ext_resource type="Theme" uid="uid://bity2sr2bvkmk" path="res://Themes/main_menu_option.tres" id="2_m1gix"]
+[ext_resource type="PackedScene" uid="uid://b70vjreokitfp" path="res://Scenes/UI/volume_button.tscn" id="4_6y4ti"]
 [ext_resource type="AudioStream" uid="uid://dusrngnbj63vm" path="res://Music/march-of-the-dogs-richard-bodgers.mp3" id="4_ee57e"]
 [ext_resource type="Script" uid="uid://byxr0o64ht2l1" path="res://Scripts/singleton_music.gd" id="5_e6g5g"]
 
@@ -129,6 +130,11 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_ol6rt")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_10bnb")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_jqggc")
 text = "Quit"
+
+[node name="VolumeButton" parent="MarginContainer" unique_id=1739204518 instance=ExtResource("4_6y4ti")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=687207681]
 stream = ExtResource("4_ee57e")

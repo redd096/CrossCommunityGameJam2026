@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b30l2ttxycvgm" path="res://Scenes/UI/game_over_menu_ui.tscn" id="6_6nfne"]
 [ext_resource type="AudioStream" uid="uid://dusrngnbj63vm" path="res://Music/march-of-the-dogs-richard-bodgers.mp3" id="6_deklj"]
 [ext_resource type="Script" uid="uid://byxr0o64ht2l1" path="res://Scripts/singleton_music.gd" id="7_nwg7q"]
+[ext_resource type="PackedScene" uid="uid://b70vjreokitfp" path="res://Scenes/UI/volume_button.tscn" id="8_6nfne"]
 
 [node name="PlayerUI" type="Control" unique_id=257075779 node_paths=PackedStringArray("mana_slider", "mana_label", "buttons_container", "pause_menu", "game_over_menu")]
 layout_mode = 3
@@ -104,3 +105,6 @@ autoplay = true
 parameters/looping = false
 script = ExtResource("7_nwg7q")
 metadata/_custom_type_script = "uid://byxr0o64ht2l1"
+
+[node name="VolumeButton" parent="." unique_id=1739204518 instance=ExtResource("8_6nfne")]
+layout_mode = 1
