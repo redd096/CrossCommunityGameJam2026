@@ -9,6 +9,8 @@ class_name GameOverManager
 signal on_win()
 signal on_lose()
 
+var _is_game_ended: bool
+
 
 func _ready() -> void:
 	# register to events
@@ -17,12 +19,22 @@ func _ready() -> void:
 
 
 func _on_player_base_conquered(new_faction: UnitUtilities.ECharacterFaction) -> void:
+	# do only once
+	if _is_game_ended:
+		return
+
 	# player base is no more of the player: lose
 	if new_faction != UnitUtilities.ECharacterFaction.PLAYER:
+		_is_game_ended = true
 		on_lose.emit()
 
 
 func _on_enemy_base_conquered(new_faction: UnitUtilities.ECharacterFaction) -> void:
+	# do only once
+	if _is_game_ended:
+		return
+
 	# enemy base is no more of the enemy: win
 	if new_faction != UnitUtilities.ECharacterFaction.ENEMY:
+		_is_game_ended = true
 		on_win.emit()
