@@ -13,7 +13,10 @@ func set_max_health(value: float) -> void:
 
 
 func set_health(value: float) -> void:
-	progress_bar.value = value
+	if (value == 0.0):
+		visible = false
+	else:
+		progress_bar.value = value
 
 
 func _process(_delta: float) -> void:
