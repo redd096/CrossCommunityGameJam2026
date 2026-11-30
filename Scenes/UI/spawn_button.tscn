@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfxkw1xgpye3l"]
 
 [ext_resource type="Theme" uid="uid://ci7k3p0r42w7d" path="res://Themes/player_ui_theme.tres" id="1_3mw3f"]
+[ext_resource type="StyleBox" uid="uid://c2x8e8pp1125v" path="res://Themes/button_style_normal.tres" id="2_6i35b"]
 [ext_resource type="Texture2D" uid="uid://c50uq6ktpjm84" path="res://icon.svg" id="2_du2y1"]
 [ext_resource type="Script" uid="uid://cdtfkmk4kx3wm" path="res://Scripts/player_ui/player_ui_spawn_button.gd" id="3_uw8e6"]
 
@@ -16,6 +17,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_3mw3f")
 theme_type_variation = &"SpawnButton"
+theme_override_constants/outline_size = 2
+theme_override_styles/normal = ExtResource("2_6i35b")
+theme_override_styles/pressed = ExtResource("2_6i35b")
+theme_override_styles/hover = ExtResource("2_6i35b")
+theme_override_styles/hover_pressed = ExtResource("2_6i35b")
+theme_override_styles/disabled = ExtResource("2_6i35b")
 text = "nome della truppa
 50p"
 icon = ExtResource("2_du2y1")

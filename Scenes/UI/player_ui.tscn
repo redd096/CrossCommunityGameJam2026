@@ -31,9 +31,12 @@ anchor_bottom = 1.0
 offset_top = -115.0
 grow_horizontal = 2
 grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -32)
+offset_transform_visual_only = false
 theme = ExtResource("1_nplvd")
 theme_type_variation = &"PlayerUIVerticalContainer"
-alignment = 1
+theme_override_constants/separation = 12
 
 [node name="ManaSlider" type="HSlider" parent="VBoxContainer" unique_id=193710189]
 custom_minimum_size = Vector2(500, 50)
@@ -65,8 +68,10 @@ vertical_alignment = 1
 
 [node name="SpawnButtonsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=717835511]
 layout_mode = 2
+offset_transform_visual_only = false
 theme = ExtResource("1_nplvd")
 theme_type_variation = &"SpawnButtonsContainer"
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="SpawnButton" parent="VBoxContainer/SpawnButtonsContainer" unique_id=1412768287 instance=ExtResource("2_kwigr")]

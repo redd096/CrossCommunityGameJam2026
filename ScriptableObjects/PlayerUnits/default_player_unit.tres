@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TroopResource" format=3 uid="uid://dg5dm7ljdy02e"]
 
-[ext_resource type="Texture2D" uid="uid://c50uq6ktpjm84" path="res://icon.svg" id="1_c0xou"]
+[ext_resource type="Texture2D" uid="uid://brbr8yuj2ndf0" path="res://Textures/manifestante_base.png" id="1_ic5m3"]
 [ext_resource type="Script" uid="uid://dq42um1m8nncq" path="res://Scripts/troop_resource.gd" id="1_jmfbp"]
 [ext_resource type="PackedScene" uid="uid://ngnh4akaiktg" path="res://Scenes/Units/player/default_player_unit.tscn" id="3_ic5m3"]
 
@@ -9,5 +9,5 @@ script = ExtResource("1_jmfbp")
 troop_prefab = ExtResource("3_ic5m3")
 attack_delay = 0.6
 troop_name = &"Default Troop"
-icon = ExtResource("1_c0xou")
+icon = ExtResource("1_ic5m3")
 metadata/_custom_type_script = "uid://dq42um1m8nncq"
