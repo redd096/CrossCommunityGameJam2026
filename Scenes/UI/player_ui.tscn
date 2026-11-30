@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dfxkw1xgpye3l" path="res://Scenes/UI/spawn_button.tscn" id="2_kwigr"]
 [ext_resource type="LabelSettings" uid="uid://0ggmkcpndj8x" path="res://Themes/ui_label_settings.tres" id="4_8n2hl"]
 [ext_resource type="PackedScene" uid="uid://b2lnp1sidr1t3" path="res://Scenes/UI/pause_menu_ui.tscn" id="5_c4arg"]
+[ext_resource type="AudioStream" uid="uid://dusrngnbj63vm" path="res://Music/march-of-the-dogs-richard-bodgers.mp3" id="6_deklj"]
 
 [node name="PlayerUI" type="Control" unique_id=257075779 node_paths=PackedStringArray("mana_slider", "mana_label", "buttons_container", "pause_menu")]
 layout_mode = 3
@@ -89,3 +90,8 @@ layout_mode = 2
 [node name="PauseMenuUI" parent="." unique_id=2061308146 instance=ExtResource("5_c4arg")]
 visible = false
 layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1560691405]
+stream = ExtResource("6_deklj")
+autoplay = true
+parameters/looping = false
