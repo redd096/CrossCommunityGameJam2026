@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://bwt1w747cui32"]
+
+[ext_resource type="PackedScene" uid="uid://dri2g2fi2bcke" path="res://Models/Camionetta/Prefabs/camionetta_basecolor_prefab.tscn" id="1_1opiu"]
+[ext_resource type="PackedScene" uid="uid://dujibkpkwgcnb" path="res://Scenes/main_menu_ui.tscn" id="1_i2hkk"]
+[ext_resource type="Material" uid="uid://bbvm3p2x6ao0f" path="res://tests/materials_for_tests/floor.tres" id="2_kt0tg"]
+[ext_resource type="PackedScene" uid="uid://3iq1slghvkdx" path="res://Models/Cop/Cop_Base.fbx" id="3_s0fe0"]
+[ext_resource type="PackedScene" uid="uid://cg8jndreupnpt" path="res://Models/Flag/flag_prefab.tscn" id="4_w4cdh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_00c8u"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1opiu"]
+sky_material = SubResource("ProceduralSkyMaterial_00c8u")
+
+[sub_resource type="Environment" id="Environment_kt0tg"]
+background_mode = 2
+sky = SubResource("Sky_1opiu")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xgnhf"]
+viewport_path = NodePath("UI/SubViewport")
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xgnhf"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tckcw"]
+animation = &"Idle_2"
+
+[node name="MenuScene" type="Node3D" unique_id=1561380738]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=178226968]
+environment = SubResource("Environment_kt0tg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=349492958]
+transform = Transform3D(0.5, 0.81379783, -0.29619822, 0, 0.34202018, 0.93969285, 0.86602557, -0.46984634, 0.1710101, 0, 0, 0)
+shadow_enabled = true
+
+[node name="UI" type="Sprite3D" parent="." unique_id=1407441179]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, -0.25881907, 0, 0.25881907, 0.9659258, 0, 1.64, 0)
+offset = Vector2(18, 2)
+pixel_size = 0.00144
+billboard = 1
+double_sided = false
+no_depth_test = true
+fixed_size = true
+texture = SubResource("ViewportTexture_xgnhf")
+
+[node name="SubViewport" type="SubViewport" parent="UI" unique_id=1830668328]
+transparent_bg = true
+physics_object_picking = true
+size = Vector2i(1152, 648)
+
+[node name="MainMenuUI" parent="UI/SubViewport" unique_id=2061308146 instance=ExtResource("1_i2hkk")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1107807298]
+transform = Transform3D(0.99965733, -0.0067750933, -0.025284993, 0, 0.9659258, -0.25881904, 0.02617695, 0.25873035, 0.9655948, 0, 0.32, 4.999)
+fov = 50.0
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=2054748591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+size = Vector3(50, 0.5, 50)
+material = ExtResource("2_kt0tg")
+
+[node name="Camionetta" parent="." unique_id=1678997907 instance=ExtResource("1_1opiu")]
+transform = Transform3D(0.71697056, 0, -1.0239401, 0, 1.25, 0, 1.0239401, 0, 0.71697056, 0.735, -0.005, 1.166)
+
+[node name="Cop_Base" parent="." unique_id=1563565318 instance=ExtResource("3_s0fe0")]
+transform = Transform3D(0.40450847, 0, -0.2938926, 0, 0.5, 0, 0.2938926, 0, 0.40450847, 0.957, 0, 2.609)
+
+[node name="Skeleton3D" parent="Cop_Base" index="0" unique_id=961717497]
+bones/0/position = Vector3(1.9359514e-16, 0.50205284, -0.06558755)
+bones/4/rotation = Quaternion(-0.13973987, 0.013188544, 0.028241858, 0.9896976)
+bones/6/rotation = Quaternion(0.13433656, 0.5313212, 0.79577357, 0.25767413)
+bones/7/rotation = Quaternion(0.9952697, 0.09638755, 0.0111110285, 0.0049183997)
+bones/11/rotation = Quaternion(0.22827205, 0.5332921, 0.52846986, 0.61984754)
+bones/12/rotation = Quaternion(0.96892345, 0.003152619, 0.02894208, -0.24564177)
+bones/13/rotation = Quaternion(0.9965584, -2.5520113e-17, -0.08289355, -6.272016e-17)
+bones/14/rotation = Quaternion(0.9687577, -1.2470151e-16, -0.24800909, -8.7354203e-17)
+bones/16/rotation = Quaternion(0.09645249, -7.0441636e-17, 0.9953376, 3.8894758e-16)
+bones/17/rotation = Quaternion(0, 0.24051839, 0, 0.9706446)
+bones/18/rotation = Quaternion(5.0717326e-18, -0.14576161, 1.6208253e-17, 0.9893198)
+bones/21/rotation = Quaternion(0.0964513, 3.045521e-09, 0.9953377, 4.2020834e-10)
+bones/22/rotation = Quaternion(2.8165956e-17, 0.24051572, 6.482082e-17, 0.9706453)
+bones/23/rotation = Quaternion(-4.2327486e-10, -0.14577398, -1.9954856e-09, 0.989318)
+
+[node name="nurbsCircle3" parent="Cop_Base" index="2" unique_id=1945582423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.65843934, -0.18136446)
+
+[node name="nurbsCircle4" parent="Cop_Base" index="3" unique_id=1859987401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.67338616, -0.1663605)
+
+[node name="ikHandle1" parent="Cop_Base" index="10" unique_id=176063223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.6584398, -0.18136446)
+
+[node name="ikHandle2" parent="Cop_Base" index="11" unique_id=76419897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.67338616, -0.16636051)
+
+[node name="ikHandle3" parent="Cop_Base" index="12" unique_id=1879498516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2059965, 0.11801939, -0.12773442)
+
+[node name="ikHandle4" parent="Cop_Base" index="13" unique_id=443160312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20599645, 0.11801942, -0.12773435)
+
+[node name="nurbsCircle7" parent="Cop_Base" index="14" unique_id=529799385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9359514e-16, 0.50205284, -0.06558755)
+
+[node name="nurbsCircle2" parent="Cop_Base/nurbsCircle7" index="0" unique_id=2007299069]
+transform = Transform3D(0.9593503, -0.05221583, -0.27734524, 0.059587706, 0.99805653, 0.018212305, 0.27585545, -0.033998348, 0.96059734, 1.8406042e-16, 0.6763058, -0.03894261)
+
+[node name="AnimationTree" type="AnimationTree" parent="Cop_Base" unique_id=1131997372]
+tree_root = SubResource("AnimationNodeAnimation_xgnhf")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Cop_Base2" parent="." unique_id=1191031410 instance=ExtResource("3_s0fe0")]
+transform = Transform3D(0.38802317, 0, -0.31533787, 0, 0.5, 0, 0.31533787, 0, 0.38802317, 1.622, 0, 2.329)
+
+[node name="Skeleton3D" parent="Cop_Base2" index="0" unique_id=961717497]
+bones/0/position = Vector3(-1.1343569e-10, 0.49034286, -0.06558755)
+bones/0/rotation = Quaternion(0.025515137, 0.025515137, 0.7066463, 0.7066463)
+bones/4/rotation = Quaternion(0.16952842, 0.0050646723, 0.0395744, 0.9847174)
+bones/6/rotation = Quaternion(0.017692357, 0.5880165, 0.7121762, 0.38305184)
+bones/7/rotation = Quaternion(0.9199085, 0.38968635, 0.04330561, 0.0061164335)
+bones/11/rotation = Quaternion(0.169209, 0.5344536, 0.55908245, 0.61086375)
+bones/12/rotation = Quaternion(0.9313328, -0.057388324, 0.016806057, -0.35922602)
+bones/13/rotation = Quaternion(0.9965584, -2.5520113e-17, -0.08289355, -6.272016e-17)
+bones/14/rotation = Quaternion(0.9687577, -1.2470151e-16, -0.24800909, -8.7354203e-17)
+bones/16/rotation = Quaternion(0.12034495, 0.034263063, 0.9921391, -0.0018183462)
+bones/17/rotation = Quaternion(0, 0.35268483, 0, 0.93574214)
+bones/18/rotation = Quaternion(0.0036327082, -0.23762944, -0.005214722, 0.9713352)
+bones/21/rotation = Quaternion(0.1637826, 0.034014165, 0.9859084, -0.0017416032)
+bones/22/rotation = Quaternion(6.637534e-18, 0.35268205, 2.2912192e-17, 0.9357432)
+bones/23/rotation = Quaternion(0.0041811164, -0.19481844, -0.006601687, 0.9808082)
+
+[node name="nurbsCircle3" parent="Cop_Base2" index="2" unique_id=1945582423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5035002, 0.68108076, -0.18136446)
+
+[node name="nurbsCircle4" parent="Cop_Base2" index="3" unique_id=1859987401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.692298, -0.1663605)
+
+[node name="ikHandle1" parent="Cop_Base2" index="10" unique_id=176063223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50349945, 0.6810812, -0.18136446)
+
+[node name="ikHandle2" parent="Cop_Base2" index="11" unique_id=76419897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50860274, 0.692298, -0.16636051)
+
+[node name="ikHandle3" parent="Cop_Base2" index="12" unique_id=1879498516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2059965, 0.11801939, -0.12773442)
+
+[node name="ikHandle4" parent="Cop_Base2" index="13" unique_id=443160312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20599645, 0.11801942, -0.12773435)
+
+[node name="nurbsCircle7" parent="Cop_Base2" index="14" unique_id=529799385]
+transform = Transform3D(0.9973957, 0, 0.07212068, 0, 1, 0, -0.07212068, 0, 0.9973957, 1.9359514e-16, 0.49034283, -0.06558755)
+
+[node name="nurbsCircle2" parent="Cop_Base2/nurbsCircle7" index="0" unique_id=2007299069]
+transform = Transform3D(0.93938756, -0.07965641, 0.3334742, 0.076221965, 0.99681634, 0.023392504, -0.33427584, 0.0034434327, 0.9424687, 1.8406042e-16, 0.6763058, -0.03894261)
+
+[node name="AnimationTree" type="AnimationTree" parent="Cop_Base2" unique_id=151461140]
+tree_root = SubResource("AnimationNodeAnimation_tckcw")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Flag_Prefab" parent="." unique_id=1082041586 instance=ExtResource("4_w4cdh")]
+transform = Transform3D(0.39667666, 0, -0.3043807, 0, 0.5, 0, 0.3043807, 0, 0.39667666, -1.134, 0, 0)
+
+[editable path="Cop_Base"]
+[editable path="Cop_Base2"]

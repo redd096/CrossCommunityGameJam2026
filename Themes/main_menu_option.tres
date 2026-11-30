@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://bity2sr2bvkmk"]
+
+[ext_resource type="FontFile" uid="uid://c5fvobi86y1k0" path="res://Fonts/Destruction Manual.otf" id="1_8kx7d"]
+
+[resource]
+default_font = ExtResource("1_8kx7d")
+default_font_size = 66
