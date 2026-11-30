@@ -1324,8 +1324,9 @@ start_selected_spawner = NodePath("../Map/MapNode_A")
 spawnable_troops = Array[ExtResource("2_nobqo")]([ExtResource("3_qhuqn"), ExtResource("4_h6rcq"), ExtResource("5_h6rcq")])
 metadata/_custom_type_script = "uid://dh7ryi52cb4rf"
 
-[node name="PlayerUI" parent="." unique_id=526003429 node_paths=PackedStringArray("player_manager") instance=ExtResource("5_3av68")]
+[node name="PlayerUI" parent="." unique_id=526003429 node_paths=PackedStringArray("player_manager", "game_over_manager") instance=ExtResource("5_3av68")]
 player_manager = NodePath("../PlayerManager")
+game_over_manager = NodePath("../GameOverManager")
 
 [node name="PlayerMouseManager" type="Node" parent="." unique_id=2022696048 node_paths=PackedStringArray("player_manager", "camera")]
 script = ExtResource("6_pdh8r")
